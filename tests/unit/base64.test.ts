@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { base64ToBuffer, bufferToBase64 } from "@/core/v1/base64";
+import { base64ToBuffer, bufferToBase64 } from "@/core/base64";
 
 it.each([
   { array: [1] },

@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { expect, it } from "vitest";
 
-import { File } from "./File";
+import { File } from "../File";
 
 import { EncryptedFile } from "@/core/v1/EncryptedFile";
 import { EncryptedText } from "@/core/v1/EncryptedText";

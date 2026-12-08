@@ -1,4 +1,4 @@
-import { uint8ToBuffer } from "./helpers";
+import { uint8ToBuffer } from "../helpers";
 
 export const V1_VERSION_CODE: number = 1;
 export const V1_VERSION_CODE_STRING = V1_VERSION_CODE.toString();

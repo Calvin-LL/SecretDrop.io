@@ -4,10 +4,10 @@ import KeyPair from "elliptic/lib/elliptic/ec/key";
 
 import { AESKey } from "./AESKey";
 import { PublicKey } from "./PublicKey";
-import { base64ToBuffer, bufferToBase64 } from "./base64";
+import { base64ToBuffer, bufferToBase64 } from "../base64";
 import { V1_VERSION_CODE, V1_VERSION_CODE_BUFFER } from "./constants";
 import { ecurve } from "./ecurve";
-import { bufferToUint8, concatBuffers, uint8ArrayToBuffer } from "./helpers";
+import { bufferToUint8, concatBuffers, uint8ArrayToBuffer } from "../helpers";
 
 export class PrivateKey {
   readonly #key: ec.KeyPair;

@@ -1,4 +1,4 @@
-import { concatBuffers, getSecureRandomDataOfLength } from "./helpers";
+import { concatBuffers, getSecureRandomDataOfLength } from "../helpers";
 
 export class AESKey {
   readonly #keyPurpose: "encrypt" | "decrypt";
