@@ -65,7 +65,9 @@ export class PrivateKey {
     return concatBuffers([publicKeyBuffer, encryptedBuffer]);
   }
 
-  async decryptBuffer(encryptedBuffer: ArrayBuffer): Promise<ArrayBuffer> {
+  async decryptBuffer(
+    encryptedBuffer: ArrayBuffer | Uint8Array<ArrayBuffer>
+  ): Promise<ArrayBuffer> {
     const encryptedTypedArray = new Uint8Array(encryptedBuffer);
     const rawPublicKey = encryptedTypedArray.subarray(0, 32);
     const publicKey = new PublicKey(rawPublicKey);

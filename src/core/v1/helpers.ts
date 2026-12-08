@@ -1,8 +1,12 @@
-export function getSecureRandomDataOfLength(length: number): Uint8Array {
+export function getSecureRandomDataOfLength(
+  length: number
+): Uint8Array<ArrayBuffer> {
   return window.crypto.getRandomValues(new Uint8Array(length));
 }
 
-export function concatBuffers(arrays: ArrayBuffer[]): ArrayBuffer {
+export function concatBuffers(
+  arrays: (ArrayBuffer | Uint8Array)[]
+): ArrayBuffer {
   const totalLength = arrays.reduce((acc, array) => acc + array.byteLength, 0);
   const c = new Uint8Array(totalLength);
 
@@ -83,7 +87,9 @@ export function uint8ArrayToBuffer(nums: number[]): ArrayBuffer {
 }
 
 // from https://stackoverflow.com/a/54646864/15101364
-export function typedArrayToBuffer(array: Uint8Array): ArrayBuffer {
+export function typedArrayToBuffer(
+  array: Uint8Array<ArrayBuffer>
+): ArrayBuffer {
   return array.buffer.slice(
     array.byteOffset,
     array.byteLength + array.byteOffset

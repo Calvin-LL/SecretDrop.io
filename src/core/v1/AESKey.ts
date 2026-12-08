@@ -9,7 +9,7 @@ export class AESKey {
     this.#importedSecret = importedSecret;
   }
 
-  private async getKey(importSalt: ArrayBufferLike): Promise<CryptoKey> {
+  private async getKey(importSalt: BufferSource): Promise<CryptoKey> {
     return window.crypto.subtle.deriveKey(
       {
         name: "PBKDF2",
@@ -38,7 +38,9 @@ export class AESKey {
     return concatBuffers([importSalt, iv, encryptBuffer]);
   }
 
-  async decryptBuffer(encryptedBuffer: Uint8Array): Promise<ArrayBuffer> {
+  async decryptBuffer(
+    encryptedBuffer: Uint8Array<ArrayBuffer>
+  ): Promise<ArrayBuffer> {
     const importSalt = encryptedBuffer.subarray(0, 16);
     const aesKey = await this.getKey(importSalt);
     const iv = encryptedBuffer.subarray(16, 28);

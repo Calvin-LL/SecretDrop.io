@@ -47,7 +47,7 @@ export function base64ToBuffer(s: string, byte?: number): ArrayBuffer {
   return buffer;
 }
 
-export function bufferToBase64(buffer: ArrayBuffer): string {
+export function bufferToBase64(buffer: ArrayBuffer | Uint8Array): string {
   const bytes = new Uint8Array(buffer);
   let result = "";
 
