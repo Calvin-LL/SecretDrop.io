@@ -1,8 +1,6 @@
-@import "@fontsource/roboto/300.css";
-@import "@fontsource/roboto/400.css";
-@import "@fontsource/roboto/500.css";
-@import "@fontsource/roboto-slab";
-@import "@fontsource/roboto-mono";
+@import "@fontsource-variable/roboto";
+@import "@fontsource-variable/roboto-slab";
+@import "@fontsource-variable/roboto-mono";
 @import "material-icons/iconfont/material-icons.css";
 @import "tailwindcss";
 
@@ -15,9 +13,9 @@
  * component styles never branch on the color scheme themselves.
  */
 @theme static {
-  --font-sans: "Roboto", Arial, Helvetica, sans-serif;
-  --font-serif: "Roboto Slab", serif;
-  --font-mono: "Roboto Mono", monospace;
+  --font-sans: "Roboto Variable", Arial, Helvetica, sans-serif;
+  --font-serif: "Roboto Slab Variable", serif;
+  --font-mono: "Roboto Mono Variable", monospace;
 
   /* Page. The theme-color meta tags in Layout.astro repeat --color-surface. */
   --color-surface: light-dark(#fdfffd, #171e17);
