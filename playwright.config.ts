@@ -70,7 +70,10 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: "npm run preview",
+    // --ignore-lock keeps the server in the foreground: without it, Astro moves
+    // the server to the background when a coding agent runs the tests, and
+    // Playwright then sees its web server process exit early.
+    command: "npm run preview -- --ignore-lock",
     url: "http://localhost:4321/",
     timeout: 120 * 1000,
     reuseExistingServer: !process.env.CI,

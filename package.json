@@ -23,31 +23,31 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/vue": "^5.0.9",
-    "@fontsource/roboto": "^5.0.8",
-    "@fontsource/roboto-mono": "^5.0.8",
-    "@fontsource/roboto-slab": "^5.0.11",
-    "astro": "^5.6.1",
-    "elliptic": "^6.5.4",
+    "@astrojs/vue": "^7.1.6",
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.3.1",
+    "@fontsource/roboto-slab": "^5.3.1",
+    "astro": "^7.4.14",
+    "elliptic": "^6.6.1",
     "file-icon-vectors": "^1.0.0",
     "file-saver": "^2.0.5",
-    "file-selector": "^2.1.2",
+    "file-selector": "^5.0.3",
     "filesize.js": "^2.0.0",
     "lzutf8": "^0.6.3",
-    "material-icons": "^1.13.10",
-    "mime": "^4.0.7",
-    "uuid": "^11.1.0",
-    "vue": "^3.3.4"
+    "material-icons": "^1.13.14",
+    "mime": "^4.1.2",
+    "uuid": "^14.0.3",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@playwright/test": "^1.37.1",
-    "@types/elliptic": "^6.4.14",
-    "@types/file-saver": "^2.0.5",
-    "prettier": "^3.0.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "sass": "^1.66.1",
-    "typescript": "^5.2.2",
-    "vitest": "^3.1.1",
-    "vue-tsc": "^2.2.8"
+    "@playwright/test": "^1.65.2",
+    "@types/elliptic": "^6.4.18",
+    "@types/file-saver": "^2.0.7",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "sass": "^1.108.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
   }
 }
