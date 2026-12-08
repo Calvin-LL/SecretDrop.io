@@ -1,13 +1,12 @@
 import { type ec } from "elliptic";
 // @ts-expect-error the ts doesn't have that file
 import KeyPair from "elliptic/lib/elliptic/ec/key";
-
-import { AESKey } from "./AESKey";
-import { PublicKey } from "./PublicKey";
 import { base64ToBuffer, bufferToBase64 } from "../base64";
+import { bufferToUint8, concatBuffers, uint8ArrayToBuffer } from "../helpers";
+import { AESKey } from "./AESKey";
 import { V1_VERSION_CODE, V1_VERSION_CODE_BUFFER } from "./constants";
 import { ecurve } from "./ecurve";
-import { bufferToUint8, concatBuffers, uint8ArrayToBuffer } from "../helpers";
+import { PublicKey } from "./PublicKey";
 
 export class PrivateKey {
   readonly #key: ec.KeyPair;
@@ -31,7 +30,7 @@ export class PrivateKey {
 
   async #getSharedSecret(publicKey: PublicKey): Promise<CryptoKey> {
     const sharedSecretBuffer = new Uint8Array(
-      this.#key.derive(publicKey.getPublicBasePoint()).toArray()
+      this.#key.derive(publicKey.getPublicBasePoint()).toArray(),
     );
 
     return window.crypto.subtle.importKey(
@@ -39,7 +38,7 @@ export class PrivateKey {
       sharedSecretBuffer,
       "PBKDF2",
       false,
-      ["deriveKey"]
+      ["deriveKey"],
     );
   }
 
@@ -47,13 +46,13 @@ export class PrivateKey {
     const privateKeyBuffer = Uint8Array.from(this.#key.getPrivate().toArray());
 
     return bufferToBase64(
-      concatBuffers([V1_VERSION_CODE_BUFFER, privateKeyBuffer])
+      concatBuffers([V1_VERSION_CODE_BUFFER, privateKeyBuffer]),
     );
   }
 
   async encryptBuffer(
     publicKey: PublicKey,
-    plainBuffer: ArrayBuffer
+    plainBuffer: ArrayBuffer,
   ): Promise<ArrayBuffer> {
     const sharedSecret = await this.#getSharedSecret(publicKey);
     const aesKey = new AESKey("encrypt", sharedSecret);
@@ -66,7 +65,7 @@ export class PrivateKey {
   }
 
   async decryptBuffer(
-    encryptedBuffer: ArrayBuffer | Uint8Array<ArrayBuffer>
+    encryptedBuffer: ArrayBuffer | Uint8Array<ArrayBuffer>,
   ): Promise<ArrayBuffer> {
     const encryptedTypedArray = new Uint8Array(encryptedBuffer);
     const rawPublicKey = encryptedTypedArray.subarray(0, 32);

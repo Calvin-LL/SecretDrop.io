@@ -1,9 +1,5 @@
 import { webcrypto } from "node:crypto";
-
 import { expect, it } from "vitest";
-
-import vectors from "./fixtures/vectors.json";
-
 import {
   generateKeyPair,
   LATEST_VERSION,
@@ -11,6 +7,7 @@ import {
   parseEncryptionKey,
   VersionMismatchError,
 } from "@/core";
+import vectors from "./fixtures/vectors.json";
 
 // v1 reads the Web Crypto API from `window`
 globalThis.window = {
@@ -54,15 +51,15 @@ it.each([
 
     const encryptedText = await encryptionKey.encryptText(vectors.message);
     const decryptedText = await decryptionKey.decryptText(
-      encryptedText.content
+      encryptedText.content,
     );
     const encryptedFile = await encryptionKey.encryptFile(
       new TextEncoder().encode(vectors.message).buffer,
-      "hello.txt"
+      "hello.txt",
     );
     const decryptedFile = await decryptionKey.decryptFile(
       encryptedFile.buffer,
-      encryptedFile.name
+      encryptedFile.name,
     );
 
     expect(encryptedText.content.startsWith(`${version}.`)).toBe(true);
@@ -71,7 +68,7 @@ it.each([
     expect(decryptedFile.name).toBe("hello.txt");
     expect(Buffer.from(decryptedFile.buffer).toString()).toBe(vectors.message);
   },
-  60000
+  60000,
 );
 
 // These were encrypted before v2 existed and must decrypt forever.
@@ -79,11 +76,11 @@ it("should still decrypt the frozen v1 message and file", async () => {
   const decryptionKey = await parseDecryptionKey(vectors.v1.decryptionKey);
 
   const decryptedText = await decryptionKey.decryptText(
-    vectors.v1.encryptedText
+    vectors.v1.encryptedText,
   );
   const decryptedFile = await decryptionKey.decryptFile(
     base64ToArrayBuffer(vectors.v1.encryptedFileBase64),
-    "encrypted-hello.txt"
+    "encrypted-hello.txt",
   );
 
   expect(decryptedText.content).toBe(vectors.message);
@@ -112,14 +109,14 @@ it.each([
       expect((error as VersionMismatchError).keyVersion).toBe(keyVersion);
       expect((error as VersionMismatchError).dataVersion).toBe(dataVersion);
     }
-  }
+  },
 );
 
 it("should reject text without a version", async () => {
   const decryptionKey = await parseDecryptionKey(vectors.v2.decryptionKey);
 
   await expect(decryptionKey.decryptText("not encrypted")).rejects.toThrow(
-    "No version code in text"
+    "No version code in text",
   );
 });
 
@@ -128,9 +125,9 @@ it("should reject keys of an unknown version", async () => {
   const unknownVersionKey = "Aw" + vectors.v2.decryptionKey.substring(2);
 
   await expect(parseEncryptionKey(unknownVersionKey)).rejects.toThrow(
-    "Unknown version code in key"
+    "Unknown version code in key",
   );
   await expect(parseDecryptionKey(unknownVersionKey)).rejects.toThrow(
-    "Unknown version code in key"
+    "Unknown version code in key",
   );
 });

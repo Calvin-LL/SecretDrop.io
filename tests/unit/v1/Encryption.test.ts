@@ -1,11 +1,7 @@
 import { webcrypto } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-
 import { expect, it } from "vitest";
-
-import { File } from "../File";
-
 import { EncryptedFile } from "@/core/v1/EncryptedFile";
 import { EncryptedText } from "@/core/v1/EncryptedText";
 import { KeyPair } from "@/core/v1/KeyPair";
@@ -13,6 +9,7 @@ import { PlainFile } from "@/core/v1/PlainFile";
 import { PlainText } from "@/core/v1/PlainText";
 import { PrivateKey } from "@/core/v1/PrivateKey";
 import { PublicKey } from "@/core/v1/PublicKey";
+import { File } from "../File";
 
 globalThis.window = {
   // @ts-expect-error @types/node's webcrypto definition is not exactly the same as window.crypto
@@ -30,7 +27,7 @@ it("should encrypt then decrypt string", async () => {
   const plainText = new PlainText(message);
   const encryptText = await plainText.encrypt(
     aKeyPair.privateKey,
-    bKeyPair.publicKey
+    bKeyPair.publicKey,
   );
   const encryptedMessage = new EncryptedText(encryptText.content);
 
@@ -69,11 +66,11 @@ it("should encrypt then decrypt string and reconstruct keys from strings", async
 
 it("should encrypt then decrypt file", async () => {
   const actualFileBuffer = fs.readFileSync(
-    path.join(__dirname, "./fixtures/Macaca_nigra_self-portrait_large.jpg")
+    path.join(__dirname, "./fixtures/Macaca_nigra_self-portrait_large.jpg"),
   );
   const file = new File(
     [actualFileBuffer],
-    "Macaca_nigra_self-portrait_large.jpg"
+    "Macaca_nigra_self-portrait_large.jpg",
   );
   const fileBuffer = await file.arrayBuffer();
 
@@ -84,29 +81,29 @@ it("should encrypt then decrypt file", async () => {
   const plainFile = new PlainFile(fileBuffer, file.name);
   const encryptBuffer = await plainFile.encrypt(
     aKeyPair.privateKey,
-    bKeyPair.publicKey
+    bKeyPair.publicKey,
   );
   const encryptFile = new File(
     [new Uint8Array(encryptBuffer.buffer)],
-    "encrypted-testFile.jpg"
+    "encrypted-testFile.jpg",
   );
   const encryptedFile = new EncryptedFile(
     await encryptFile.arrayBuffer(),
-    encryptFile.name
+    encryptFile.name,
   );
 
   const decryptFile = await encryptedFile.decrypt(bKeyPair.privateKey);
 
   // just to show that toStrictEqual can compare two ArrayBuffers
   expect(Array.from(new Uint8Array([1]))).toStrictEqual(
-    Array.from(new Uint8Array([1]))
+    Array.from(new Uint8Array([1])),
   );
   expect(Array.from(new Uint8Array([1]))).not.toStrictEqual(
-    Array.from(new Uint8Array([2]))
+    Array.from(new Uint8Array([2])),
   );
 
   // actual test
   expect(Array.from(new Uint8Array(decryptFile.buffer))).toStrictEqual(
-    Array.from(new Uint8Array(fileBuffer))
+    Array.from(new Uint8Array(fileBuffer)),
   );
 }, 60000);

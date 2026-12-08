@@ -1,5 +1,4 @@
 import { ref } from "vue";
-
 import { delay } from "@/helpers";
 
 export const AUTO_DISMISS_TIMEOUT_MS = 5000;

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
-
 import CardError from "@/CardError";
-import { TextAnimator } from "@/TextAnimator";
 import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
 import CardErrorBoundary from "@/components/shared/CardErrorBoundary/CardErrorBoundary.vue";
 import CryptButtonBar from "@/components/shared/CryptButtonBar/CryptButtonBar.vue";
@@ -19,6 +17,7 @@ import {
 } from "@/core";
 import type { DownloadableText } from "@/core/DownloadableText";
 import { checkSubtleCryptoInCard, getKeyFromUrlInCard } from "@/helpers";
+import { TextAnimator } from "@/TextAnimator";
 import type { FileContainer } from "@/types";
 
 const error = ref<Error>();
@@ -60,7 +59,7 @@ async function parseDecryptionKeyInCard(key: string): Promise<DecryptionKey> {
     throw new CardError(
       "Invalid key",
       "The key in the URL is invalid. Please make sure you have the correct URL.",
-      error as Error
+      error as Error,
     );
   }
 }
@@ -84,14 +83,14 @@ async function onDecryptClick() {
       throw new CardError(
         "Wrong decryption link",
         "This was encrypted with a different encryption link. Please use the decryption link that was generated together with that encryption link.",
-        error
+        error,
       );
     }
 
     throw new CardError(
       "Failed to decrypt",
       "Failed to decrypt the message. Please make sure you have the correct URL and the message is not corrupted.",
-      error as Error
+      error as Error,
     );
   }
 }
@@ -136,7 +135,7 @@ async function decryptText() {
 
   loadingResult.value = true;
   textAnimator.startAnimation(
-    key.estimateDecryptedTextLength(encryptedMessage.length)
+    key.estimateDecryptedTextLength(encryptedMessage.length),
   );
 
   decryptedText = await key.decryptText(encryptedMessage);
@@ -150,7 +149,7 @@ async function decryptText() {
     decryptedMessage.value,
     () => {
       loadingResult.value = false;
-    }
+    },
   );
 }
 
@@ -166,7 +165,7 @@ async function decryptFile() {
   for (const file of files.value) {
     const decryptedFile = await key.decryptFile(
       await file.file.arrayBuffer(),
-      file.file.name
+      file.file.name,
     );
 
     decryptedFile.download();

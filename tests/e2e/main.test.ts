@@ -1,3 +1,4 @@
+import type stream from "node:stream";
 import {
   expect,
   test,
@@ -5,7 +6,6 @@ import {
   type ElementHandle,
   type Page,
 } from "@playwright/test";
-import type stream from "node:stream";
 import vectors from "../unit/fixtures/vectors.json" with { type: "json" };
 
 test.describe("link download", () => {
@@ -118,7 +118,7 @@ test.describe("older v1 links", () => {
     await astroGoto(encryptPage, `/encrypt#key=${vectors.v1.encryptionKey}`);
 
     await expect(encryptPage.locator(".legacy-key-warning")).toContainText(
-      "This is an older encryption link"
+      "This is an older encryption link",
     );
 
     await encryptPage.locator("textarea:not([readonly])").fill(vectors.message);
@@ -137,7 +137,7 @@ test.describe("older v1 links", () => {
     await astroGoto(decryptPage, `/decrypt#key=${vectors.v1.decryptionKey}`);
 
     await expect(decryptPage.locator(".legacy-key-warning")).toContainText(
-      "This is an older decryption link"
+      "This is an older decryption link",
     );
 
     // one message from just now, one from before v2 existed
@@ -150,7 +150,7 @@ test.describe("older v1 links", () => {
 
       // the input is read-only too while decrypting, so name the result
       await expect(
-        decryptPage.locator(".result-container textarea")
+        decryptPage.locator(".result-container textarea"),
       ).toHaveValue(vectors.message, { timeout: 120 * 1000 });
       await decryptPage.waitForSelector(".loading-bar", { state: "detached" });
     }
@@ -165,7 +165,7 @@ test.describe("older v1 links", () => {
     await page.locator("button").filter({ hasText: "decrypt" }).click();
 
     await expect(page.locator(".error-overlay")).toContainText(
-      "Wrong decryption link"
+      "Wrong decryption link",
     );
   });
 });
@@ -211,7 +211,7 @@ test("encrypt then decrypt files", async ({ page, context }) => {
         encryptPage.locator("button").filter({ hasText: "encrypt" }).click(),
       ]);
     },
-    3
+    3,
   );
 
   const decryptLink = await page
@@ -245,14 +245,14 @@ test("encrypt then decrypt files", async ({ page, context }) => {
         decryptPage.locator("button").filter({ hasText: "decrypt" }).click(),
       ]);
     },
-    3
+    3,
   );
 
   expect(await getDownloadContentString(decryptedFile1Download)).toBe(
-    file1Content
+    file1Content,
   );
   expect(await getDownloadContentString(decryptedFile2Download)).toBe(
-    file2Content
+    file2Content,
   );
 });
 
@@ -281,10 +281,10 @@ function waitForDownloads(page: Page, count: number): Promise<Download[]> {
 
 async function downloadAndGetContent(
   page: Page,
-  downloadButtonParent?: Page | ElementHandle
+  downloadButtonParent?: Page | ElementHandle,
 ) {
   const downloadButton = await (downloadButtonParent ?? page).$(
-    'button[aria-label="Download"]'
+    'button[aria-label="Download"]',
   );
 
   const [download] = await Promise.all([
@@ -307,7 +307,7 @@ async function getDownloadContentBuffer(download: Download) {
 }
 
 async function readStreamToBuffer(
-  readableStream: NodeJS.ReadStream | stream.Readable
+  readableStream: NodeJS.ReadStream | stream.Readable,
 ): Promise<Buffer> {
   const chunks = [];
 
@@ -326,7 +326,7 @@ async function astroGoto(page: Page, path: string) {
 
   await Promise.all([
     page.waitForFunction(
-      () => document.querySelectorAll("astro-island[ssr]").length === 0
+      () => document.querySelectorAll("astro-island[ssr]").length === 0,
     ),
     page.goto(path),
   ]);
@@ -335,7 +335,7 @@ async function astroGoto(page: Page, path: string) {
 async function retry<T>(
   fn: () => Promise<T>,
   retries: number,
-  delay: number = 0
+  delay: number = 0,
 ): Promise<T> {
   try {
     return await fn();

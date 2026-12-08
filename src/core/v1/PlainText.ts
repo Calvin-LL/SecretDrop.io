@@ -1,11 +1,10 @@
 import LZUTF8 from "lzutf8";
-
+import { bufferToBase64 } from "../base64";
 import { DownloadableText } from "../DownloadableText";
+import { V1_VERSION_CODE_STRING } from "./constants";
 import { EncryptedText } from "./EncryptedText";
 import { PrivateKey } from "./PrivateKey";
 import { PublicKey } from "./PublicKey";
-import { bufferToBase64 } from "../base64";
-import { V1_VERSION_CODE_STRING } from "./constants";
 
 export class PlainText extends DownloadableText {
   constructor(content: string) {
@@ -14,12 +13,12 @@ export class PlainText extends DownloadableText {
 
   async encrypt(
     privateKey: PrivateKey,
-    publicKey: PublicKey
+    publicKey: PublicKey,
   ): Promise<EncryptedText> {
     const compressedStringBuffer = LZUTF8.compress(this.content);
     const encryptedBuffer = await privateKey.encryptBuffer(
       publicKey,
-      compressedStringBuffer
+      compressedStringBuffer,
     );
     const encryptedString = bufferToBase64(encryptedBuffer);
     const encryptedWithVersion = V1_VERSION_CODE_STRING + "." + encryptedString;

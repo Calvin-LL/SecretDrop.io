@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 import { ref } from "vue";
+import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 
 defineProps<{
   hidden?: boolean;

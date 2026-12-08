@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
-
-import { animateAddTextInElement } from "@/TextAnimator";
 import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
 import CardButtomBar from "@/components/shared/DownloadCopyBottonBar/DownloadCopyBottonBar.vue";
 import { downloadAsTxt } from "@/helpers";
+import { animateAddTextInElement } from "@/TextAnimator";
 
 const props = defineProps<{
   keyString: string;
@@ -31,7 +30,7 @@ onMounted(() => {
     },
     () => {
       isLoading.value = false;
-    }
+    },
   );
 });
 

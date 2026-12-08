@@ -20,7 +20,7 @@ export class AESKey {
       this.#importedSecret,
       { name: "AES-GCM", length: 256 },
       false,
-      [this.#keyPurpose]
+      [this.#keyPurpose],
     );
   }
 
@@ -31,7 +31,7 @@ export class AESKey {
     const encryptBuffer = await window.crypto.subtle.encrypt(
       { name: "AES-GCM", iv, tagLength: 128 },
       aesKey,
-      plainBuffer
+      plainBuffer,
     );
 
     // [import salt (16 bytes)][iv (12 bytes)][encrypted string]
@@ -39,7 +39,7 @@ export class AESKey {
   }
 
   async decryptBuffer(
-    encryptedBuffer: Uint8Array<ArrayBuffer>
+    encryptedBuffer: Uint8Array<ArrayBuffer>,
   ): Promise<ArrayBuffer> {
     const importSalt = encryptedBuffer.subarray(0, 16);
     const aesKey = await this.getKey(importSalt);
@@ -48,7 +48,7 @@ export class AESKey {
     return window.crypto.subtle.decrypt(
       { name: "AES-GCM", iv, tagLength: 128 },
       aesKey,
-      encryptedBuffer.subarray(28)
+      encryptedBuffer.subarray(28),
     );
   }
 }

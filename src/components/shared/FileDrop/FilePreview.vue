@@ -3,10 +3,8 @@ import availabelIcons from "file-icon-vectors/dist/icons/vivid/catalog.json";
 import getFileSizeString from "filesize.js";
 import mime from "mime";
 import { computed } from "vue";
-
-import Button from "../Button.vue";
-
 import { type FileContainer } from "@/types";
+import Button from "../Button.vue";
 
 const props = defineProps<{
   file: FileContainer;
@@ -19,7 +17,7 @@ const iconFileExtention = computed(() => {
     : "blank";
 });
 const fileSizeString = computed(() =>
-  getFileSizeString(props.file.file.size, 0, "si").toUpperCase()
+  getFileSizeString(props.file.file.size, 0, "si").toUpperCase(),
 );
 
 const emit = defineEmits<{

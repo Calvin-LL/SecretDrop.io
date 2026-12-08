@@ -18,7 +18,7 @@ const props = withDefaults(
     buttonStyle: "flat",
     textColor: "primary",
     color: "green",
-  }
+  },
 );
 
 const emit = defineEmits<{

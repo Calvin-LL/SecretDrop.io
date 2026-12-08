@@ -35,7 +35,7 @@ export function getKeyFromUrlInCard(): string {
   if (!key) {
     throw new CardError(
       "No key found",
-      "No key was found in the URL. Please make sure you have the correct URL."
+      "No key was found in the URL. Please make sure you have the correct URL.",
     );
   }
 
@@ -51,7 +51,7 @@ export function checkSubtleCryptoInCard(): void {
   ) {
     throw new CardError(
       "Web Crypto API not supported",
-      "Your browser doesn't support the Web Crypto API. Please use a modern browser."
+      "Your browser doesn't support the Web Crypto API. Please use a modern browser.",
     );
   }
 }

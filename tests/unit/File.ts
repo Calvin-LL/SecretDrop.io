@@ -24,7 +24,7 @@ export class File extends Blob {
   constructor(
     bits: ConstructorParameters<typeof Blob>[0],
     name: string,
-    options?: { type?: string; lastModified?: number }
+    options?: { type?: string; lastModified?: number },
   ) {
     super(bits, options);
 

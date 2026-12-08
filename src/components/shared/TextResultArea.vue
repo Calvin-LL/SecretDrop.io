@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import CardHeader from "@/components/shared/CardHeader.vue";
 import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
-import { computed, ref } from "vue";
 import DownloadCopyBottonBar from "./DownloadCopyBottonBar/DownloadCopyBottonBar.vue";
 
 const props = withDefaults(
@@ -16,7 +16,7 @@ const props = withDefaults(
   }>(),
   {
     fontSize: "small",
-  }
+  },
 );
 
 const emit = defineEmits<{

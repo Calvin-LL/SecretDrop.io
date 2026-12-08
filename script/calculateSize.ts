@@ -34,7 +34,7 @@ const outputFile = "./averageSizes.csv";
       const plainText = new PlainText(message);
       const encryptText = await plainText.encrypt(
         aKeyPair.privateKey,
-        bKeyPair.publicKey
+        bKeyPair.publicKey,
       );
 
       cipherTextLengths.push(encryptText.content.length);
@@ -46,7 +46,7 @@ const outputFile = "./averageSizes.csv";
 
     fs.appendFileSync(
       outputFile,
-      `${plainTextLength},${averageCipherTextLength}\n`
+      `${plainTextLength},${averageCipherTextLength}\n`,
     );
   }
 

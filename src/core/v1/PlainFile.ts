@@ -1,10 +1,10 @@
 import { DownloadableFile } from "../DownloadableFile";
+import { getEncryptedFileName } from "../fileNames";
+import { concatBuffers } from "../helpers";
+import { V1_VERSION_CODE_BUFFER } from "./constants";
 import { EncryptedFile } from "./EncryptedFile";
 import { PrivateKey } from "./PrivateKey";
-import { getEncryptedFileName } from "../fileNames";
 import { PublicKey } from "./PublicKey";
-import { V1_VERSION_CODE_BUFFER } from "./constants";
-import { concatBuffers } from "../helpers";
 
 export class PlainFile extends DownloadableFile {
   constructor(buffer: ArrayBuffer, name: string) {
@@ -13,11 +13,11 @@ export class PlainFile extends DownloadableFile {
 
   async encrypt(
     privateKey: PrivateKey,
-    publicKey: PublicKey
+    publicKey: PublicKey,
   ): Promise<EncryptedFile> {
     const encryptedBuffer = await privateKey.encryptBuffer(
       publicKey,
-      this.buffer
+      this.buffer,
     );
     const encryptedBufferWithVersion = concatBuffers([
       V1_VERSION_CODE_BUFFER,

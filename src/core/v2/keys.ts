@@ -1,6 +1,6 @@
+import { base64ToBuffer, bufferToBase64 } from "../base64";
 import { DownloadableFile } from "../DownloadableFile";
 import { DownloadableText } from "../DownloadableText";
-import { base64ToBuffer, bufferToBase64 } from "../base64";
 import { getDecryptedFileName, getEncryptedFileName } from "../fileNames";
 import type { DecryptionKey, EncryptionKey, KeyPair } from "../types";
 import {
@@ -64,24 +64,24 @@ export class V2EncryptionKey implements EncryptionKey {
   async encryptText(message: string): Promise<DownloadableText> {
     const sealed = await seal(
       this.#publicKey,
-      new TextEncoder().encode(message)
+      new TextEncoder().encode(message),
     );
 
     return new DownloadableText(
       TEXT_PREFIX + bufferToBase64(sealed),
-      "encrypted.txt"
+      "encrypted.txt",
     );
   }
 
   async encryptFile(
     buffer: ArrayBuffer,
-    name: string
+    name: string,
   ): Promise<DownloadableFile> {
     const sealed = await seal(this.#publicKey, buffer);
 
     return new DownloadableFile(
       withVersion(sealed).buffer,
-      getEncryptedFileName(name)
+      getEncryptedFileName(name),
     );
   }
 
@@ -110,7 +110,7 @@ export class V2DecryptionKey implements DecryptionKey {
     assertSameVersion(this.version, readTextVersion(encryptedMessage));
 
     const sealed = new Uint8Array(
-      base64ToBuffer(encryptedMessage.substring(TEXT_PREFIX.length))
+      base64ToBuffer(encryptedMessage.substring(TEXT_PREFIX.length)),
     );
     const decrypted = await open(this.#seed, sealed);
     const message = new TextDecoder("utf-8", { fatal: true }).decode(decrypted);
@@ -120,7 +120,7 @@ export class V2DecryptionKey implements DecryptionKey {
 
   async decryptFile(
     buffer: ArrayBuffer,
-    name: string
+    name: string,
   ): Promise<DownloadableFile> {
     assertSameVersion(this.version, readFileVersion(buffer));
 
@@ -131,7 +131,7 @@ export class V2DecryptionKey implements DecryptionKey {
 
   estimateDecryptedTextLength(encryptedMessageLength: number): number {
     const sealedLength = Math.floor(
-      ((encryptedMessageLength - TEXT_PREFIX.length) * 3) / 4
+      ((encryptedMessageLength - TEXT_PREFIX.length) * 3) / 4,
     );
 
     return Math.max(0, sealedLength - SEAL_OVERHEAD);

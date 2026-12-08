@@ -100,6 +100,8 @@ $ambient-map: (
   $penumbra-color: rgba($color, $penumbra-opacity);
   $ambient-color: rgba($color, $ambient-opacity);
 
-  box-shadow: #{$umbra-z-value} $umbra-color,
-    #{$penumbra-z-value} $penumbra-color, #{$ambient-z-value} $ambient-color;
+  box-shadow:
+    #{$umbra-z-value} $umbra-color,
+    #{$penumbra-z-value} $penumbra-color,
+    #{$ambient-z-value} $ambient-color;
 }

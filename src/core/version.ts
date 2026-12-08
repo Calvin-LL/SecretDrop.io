@@ -10,10 +10,10 @@ export class VersionMismatchError extends Error {
 
   constructor(
     readonly keyVersion: number,
-    readonly dataVersion: number
+    readonly dataVersion: number,
   ) {
     super(
-      `Encrypted with format version ${dataVersion}, but the key uses version ${keyVersion}`
+      `Encrypted with format version ${dataVersion}, but the key uses version ${keyVersion}`,
     );
   }
 }
@@ -40,7 +40,7 @@ export function readFileVersion(buffer: ArrayBuffer): number {
 
 export function assertSameVersion(
   keyVersion: number,
-  dataVersion: number
+  dataVersion: number,
 ): void {
   if (keyVersion !== dataVersion) {
     throw new VersionMismatchError(keyVersion, dataVersion);

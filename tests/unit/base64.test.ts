@@ -1,5 +1,4 @@
 import { expect, it } from "vitest";
-
 import { base64ToBuffer, bufferToBase64 } from "@/core/base64";
 
 it.each([
@@ -34,5 +33,5 @@ it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])(
 
     expect(Array.from(decoded)).toEqual(Array.from(buffer.slice(0, i)));
     expect(decoded.byteLength).toEqual(Math.min(i, buffer.byteLength));
-  }
+  },
 );

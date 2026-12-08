@@ -6,6 +6,7 @@ import {
   readFileVersion,
   readTextVersion,
 } from "../version";
+import { V1_VERSION_CODE } from "./constants";
 import { EncryptedFile } from "./EncryptedFile";
 import { EncryptedText } from "./EncryptedText";
 import { KeyPair } from "./KeyPair";
@@ -13,7 +14,6 @@ import { PlainFile } from "./PlainFile";
 import { PlainText } from "./PlainText";
 import { PrivateKey } from "./PrivateKey";
 import { PublicKey } from "./PublicKey";
-import { V1_VERSION_CODE } from "./constants";
 
 // v1 is the original format: Curve25519 ECDH, PBKDF2 and AES-256-GCM. It
 // relies on elliptic curves alone, so new key pairs use v2. It stays so
@@ -35,14 +35,14 @@ export class V1EncryptionKey implements EncryptionKey {
     // every message is encrypted from its own one-time key pair
     return new PlainText(message).encrypt(
       new KeyPair().privateKey,
-      this.#publicKey
+      this.#publicKey,
     );
   }
 
   encryptFile(buffer: ArrayBuffer, name: string): Promise<DownloadableFile> {
     return new PlainFile(buffer, name).encrypt(
       new KeyPair().privateKey,
-      this.#publicKey
+      this.#publicKey,
     );
   }
 
@@ -73,7 +73,7 @@ export class V1DecryptionKey implements DecryptionKey {
 
   async decryptFile(
     buffer: ArrayBuffer,
-    name: string
+    name: string,
   ): Promise<DownloadableFile> {
     assertSameVersion(this.version, readFileVersion(buffer));
 
@@ -84,8 +84,8 @@ export class V1DecryptionKey implements DecryptionKey {
     return Math.max(
       0,
       Math.ceil(
-        (encryptedMessageLength - ESTIMATED_OVERHEAD) / ESTIMATED_BASE64_RATIO
-      )
+        (encryptedMessageLength - ESTIMATED_OVERHEAD) / ESTIMATED_BASE64_RATIO,
+      ),
     );
   }
 

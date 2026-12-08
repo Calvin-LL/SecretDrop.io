@@ -3,7 +3,7 @@ import fileSaver from "file-saver";
 export class DownloadableText {
   constructor(
     public readonly content: string,
-    public readonly name: string
+    public readonly name: string,
   ) {}
 
   download(): void {

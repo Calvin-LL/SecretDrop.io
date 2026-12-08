@@ -40,14 +40,14 @@ export function generateRawKeyPair(): RawKeyPair {
 
 async function deriveAesKey(
   sharedSecret: Uint8Array,
-  usage: "encrypt" | "decrypt"
+  usage: "encrypt" | "decrypt",
 ): Promise<CryptoKey> {
   const keyMaterial = await crypto.subtle.importKey(
     "raw",
     new Uint8Array(sharedSecret),
     "HKDF",
     false,
-    ["deriveKey"]
+    ["deriveKey"],
   );
 
   return crypto.subtle.deriveKey(
@@ -56,13 +56,13 @@ async function deriveAesKey(
     keyMaterial,
     { name: "AES-GCM", length: 256 },
     false,
-    [usage]
+    [usage],
   );
 }
 
 export async function seal(
   publicKey: Uint8Array,
-  data: BufferSource
+  data: BufferSource,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const { cipherText: kemCiphertext, sharedSecret } =
     xwing.encapsulate(publicKey);
@@ -72,12 +72,12 @@ export async function seal(
     await crypto.subtle.encrypt(
       { name: "AES-GCM", iv: nonce, tagLength: TAG_LENGTH * 8 },
       aesKey,
-      data
-    )
+      data,
+    ),
   );
 
   const sealed = new Uint8Array(
-    KEM_CIPHERTEXT_LENGTH + NONCE_LENGTH + encrypted.length
+    KEM_CIPHERTEXT_LENGTH + NONCE_LENGTH + encrypted.length,
   );
   sealed.set(kemCiphertext, 0);
   sealed.set(nonce, KEM_CIPHERTEXT_LENGTH);
@@ -88,7 +88,7 @@ export async function seal(
 
 export async function open(
   seed: Uint8Array,
-  sealed: Uint8Array<ArrayBuffer>
+  sealed: Uint8Array<ArrayBuffer>,
 ): Promise<ArrayBuffer> {
   if (sealed.length < SEAL_OVERHEAD) {
     throw new Error("Encrypted data is too short");
@@ -97,7 +97,7 @@ export async function open(
   const kemCiphertext = sealed.subarray(0, KEM_CIPHERTEXT_LENGTH);
   const nonce = sealed.subarray(
     KEM_CIPHERTEXT_LENGTH,
-    KEM_CIPHERTEXT_LENGTH + NONCE_LENGTH
+    KEM_CIPHERTEXT_LENGTH + NONCE_LENGTH,
   );
   const encrypted = sealed.subarray(KEM_CIPHERTEXT_LENGTH + NONCE_LENGTH);
 
@@ -109,6 +109,6 @@ export async function open(
   return crypto.subtle.decrypt(
     { name: "AES-GCM", iv: nonce, tagLength: TAG_LENGTH * 8 },
     aesKey,
-    encrypted
+    encrypted,
   );
 }

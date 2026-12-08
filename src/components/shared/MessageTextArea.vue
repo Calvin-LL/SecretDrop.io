@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 
 const props = withDefaults(
   defineProps<{
@@ -14,7 +14,7 @@ const props = withDefaults(
   }>(),
   {
     fontSize: "small",
-  }
+  },
 );
 
 const emit = defineEmits<{

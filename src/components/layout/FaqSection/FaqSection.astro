@@ -1,6 +1,6 @@
 ---
-import diagram from "@/assets/diagram.svg";
 import { Image } from "astro:assets";
+import diagram from "@/assets/diagram.svg";
 import ScrollToTopButton from "./ScrollToTopButton.vue";
 ---
 
@@ -8,20 +8,32 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
   <div>
     <h2>How this works?</h2>
     <p>
-      This uses <a
+      This uses{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Kyber"
         target="_blank"
-        rel="noopener noreferrer">ML-KEM</a
-      > together with <a
+        rel="noopener noreferrer"
+      >
+        ML-KEM
+      </a>{" "}
+      together with{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
         target="_blank"
-        rel="noopener noreferrer">Elliptic-curve cryptography</a
-      > to exchange keys and <a
+        rel="noopener noreferrer"
+      >
+        Elliptic-curve cryptography
+      </a>{" "}
+      to exchange keys and{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
         target="_blank"
-        rel="noopener noreferrer">Advanced Encryption Standard (AES)</a
-      > to encrypt the files and messages. The encryption link contains the
-      public key. The decryption link contains the private key.
+        rel="noopener noreferrer"
+      >
+        Advanced Encryption Standard (AES)
+      </a>{" "}
+      to encrypt the files and messages. The encryption link contains the public
+      key. The decryption link contains the private key.
     </p>
 
     <p>
@@ -30,22 +42,26 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       <a
         href="https://www.youtube.com/watch?v=NF1pwjL9-DE"
         target="_blank"
-        rel="noopener noreferrer">Elliptic Curves - Computerphile</a
+        rel="noopener noreferrer"
       >
+        Elliptic Curves - Computerphile
+      </a>
       <br />
       <a
         href="https://www.youtube.com/watch?v=NmM9HA2MQGI"
         target="_blank"
         rel="noopener noreferrer"
-        >Secret Key Exchange (Diffie-Hellman) - Computerphile</a
       >
+        Secret Key Exchange (Diffie-Hellman) - Computerphile
+      </a>
       <br />
       <a
         href="https://www.youtube.com/watch?v=O4xNJsjtN6E"
         target="_blank"
         rel="noopener noreferrer"
-        >AES Explained (Advanced Encryption Standard) - Computerphile</a
       >
+        AES Explained (Advanced Encryption Standard) - Computerphile
+      </a>
     </p>
 
     <p>
@@ -54,54 +70,70 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       <a
         href="https://en.wikipedia.org/wiki/Kyber"
         target="_blank"
-        rel="noopener noreferrer">ML-KEM (Kyber)</a
+        rel="noopener noreferrer"
       >
+        ML-KEM (Kyber)
+      </a>
       <br />
       <a
         href="https://en.wikipedia.org/wiki/Post-quantum_cryptography"
         target="_blank"
-        rel="noopener noreferrer">Post-quantum cryptography</a
+        rel="noopener noreferrer"
       >
+        Post-quantum cryptography
+      </a>
       <br />
       <a
         href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
         target="_blank"
-        rel="noopener noreferrer">Elliptic-curve cryptography</a
+        rel="noopener noreferrer"
       >
+        Elliptic-curve cryptography
+      </a>
       <br />
       <a
         href="https://en.wikipedia.org/wiki/Elliptic-curve_Diffie%E2%80%93Hellman"
         target="_blank"
-        rel="noopener noreferrer">Elliptic-curve Diffie–Hellman</a
+        rel="noopener noreferrer"
       >
+        Elliptic-curve Diffie–Hellman
+      </a>
       <br />
       <a
         href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
         target="_blank"
-        rel="noopener noreferrer">Advanced Encryption Standard (AES)</a
+        rel="noopener noreferrer"
       >
+        Advanced Encryption Standard (AES)
+      </a>
     </p>
   </div>
 
   <div>
     <h2>How secure is this?</h2>
     <p>
-      This uses <a
+      This uses{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
         target="_blank"
-        rel="noopener noreferrer">Elliptic-curve cryptography</a
-      > to exchange keys, <a
+        rel="noopener noreferrer"
+      >
+        Elliptic-curve cryptography
+      </a>{" "}
+      to exchange keys,{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography"
         target="_blank"
-        rel="noopener noreferrer">Elliptic-curve cryptography</a
-      > is also used in Bitcoin to authenticate the billion of dollars of
+        rel="noopener noreferrer"
+      >
+        Elliptic-curve cryptography
+      </a>{" "}
+      is also used in Bitcoin to authenticate the billion of dollars of
       transactions every day.
     </p>
 
     <figure>
-      <blockquote
-        cite="https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/"
-      >
+      <blockquote cite="https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/">
         <p>
           "the U.S. government uses it to protect internal communications, the
           Tor project uses it to help assure anonymity, it is the mechanism used
@@ -112,16 +144,18 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
         </p>
       </blockquote>
       <figcaption>
-        -<a
+        -
+        <a
           href="https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <cite
-            >A (Relatively Easy To Understand) Primer on Elliptic Curve
-            Cryptography</cite
-          >
-        </a>, CloudFlare
+          <cite>
+            A (Relatively Easy To Understand) Primer on Elliptic Curve
+            Cryptography
+          </cite>
+        </a>
+        , CloudFlare
       </figcaption>
     </figure>
 
@@ -129,11 +163,15 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       Reports from late 2026 suggest that elliptic-curve cryptography may be
       weaker than believed. The details are not public, so it is not known how
       serious this is or whether breaking it even takes a quantum computer. That
-      is why keys are also exchanged with <a
+      is why keys are also exchanged with{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Kyber"
         target="_blank"
-        rel="noopener noreferrer">ML-KEM</a
-      >, which does not rely on elliptic curves and was standardized by NIST in
+        rel="noopener noreferrer"
+      >
+        ML-KEM
+      </a>
+      , which does not rely on elliptic curves and was standardized by NIST in
       2024 to resist quantum computers. The two are combined, so your files and
       messages stay secret unless both are broken.
     </p>
@@ -142,21 +180,21 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       <a
         href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
         target="_blank"
-        rel="noopener noreferrer">Advanced Encryption Standard (AES)</a
+        rel="noopener noreferrer"
       >
-       is then uses to encrypt the files and messages. According to Wikipedia:
+        Advanced Encryption Standard (AES)
+      </a>
+      is then uses to encrypt the files and messages. According to Wikipedia:
     </p>
 
     <figure>
-      <blockquote
-        cite="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
-      >
+      <blockquote cite="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard">
         <p>
-          "Fifty supercomputers that could check a billion billion (10<sup
-            >18</sup
-          >) AES keys per second (if such a device could ever be made) would, in
-          theory, require about 3×10<sup>51</sup> years to exhaust the 256-bit
-          key space." (3×10<sup>51</sup> years is 3 sexdecillion years)
+          "Fifty supercomputers that could check a billion billion (10
+          <sup>18</sup>) AES keys per second (if such a device could ever be
+          made) would, in theory, require about 3×10<sup>51</sup> years to
+          exhaust the 256-bit key space." (3×10<sup>51</sup> years is 3
+          sexdecillion years)
         </p>
       </blockquote>
     </figure>
@@ -173,9 +211,11 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       <a
         href="https://github.com/Calvin-LL/secretdrop.io"
         target="_blank"
-        rel="noopener noreferrer">Github</a
+        rel="noopener noreferrer"
       >
-       anyone can read it since I have nothing to hide.
+        Github
+      </a>
+      anyone can read it since I have nothing to hide.
     </p>
   </div>
 
@@ -189,39 +229,60 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       <a
         href="https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/"
         target="_blank"
-        rel="noopener noreferrer">X-Wing</a
-      > is used to establish a shared secret. It is a hybrid of <a
+        rel="noopener noreferrer"
+      >
+        X-Wing
+      </a>{" "}
+      is used to establish a shared secret. It is a hybrid of{" "}
+      <a
         href="https://csrc.nist.gov/pubs/fips/203/final"
         target="_blank"
-        rel="noopener noreferrer">ML-KEM-768</a
-      > and <a
+        rel="noopener noreferrer"
+      >
+        ML-KEM-768
+      </a>{" "}
+      and{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Curve25519"
         target="_blank"
-        rel="noopener noreferrer">X25519</a
-      >, so the shared secret is safe unless both are broken. The encryption
-      link contains the 1216 byte X-Wing public key, which is why it is so long.
-      The decryption link contains the 32 byte seed that the private keys are
+        rel="noopener noreferrer"
+      >
+        X25519
+      </a>
+      , so the shared secret is safe unless both are broken. The encryption link
+      contains the 1216 byte X-Wing public key, which is why it is so long. The
+      decryption link contains the 32 byte seed that the private keys are
       derived from. Encrypting creates a new 32 byte shared secret for the
-      public key in the link. The shared secret is then passed through <a
+      public key in the link. The shared secret is then passed through{" "}
+      <a
         href="https://en.wikipedia.org/wiki/HKDF"
         target="_blank"
-        rel="noopener noreferrer">HKDF</a
-      > with SHA-512 to derive a 256 bit AES key. The message (as UTF-8) or
-      file is then encrypted with <a
+        rel="noopener noreferrer"
+      >
+        HKDF
+      </a>{" "}
+      with SHA-512 to derive a 256 bit AES key. The message (as UTF-8) or file
+      is then encrypted with{" "}
+      <a
         href="https://en.wikipedia.org/wiki/Galois/Counter_Mode"
         target="_blank"
-        rel="noopener noreferrer">AES-GCM</a
-      > using 12 bytes of random data as the nonce. All of this takes a few
+        rel="noopener noreferrer"
+      >
+        AES-GCM
+      </a>{" "}
+      using 12 bytes of random data as the nonce. All of this takes a few
       milliseconds, so all delays are artificially added. When multiple files
       are encrypted, each file will have its own shared secret.
     </p>
     <p>
-      Encryption links are of the form:<br />
-       https://SecretDrop.io/encrypt/#key=[public key]
+      Encryption links are of the form:
+      <br />
+      https://SecretDrop.io/encrypt/#key=[public key]
     </p>
     <p>
-      Decryption links are of the form:<br />
-       https://SecretDrop.io/decrypt/#key=[private key]
+      Decryption links are of the form:
+      <br />
+      https://SecretDrop.io/decrypt/#key=[private key]
     </p>
     <p>Keys in links are base64 strings of the form:</p>
     <div style="overflow-x: auto">

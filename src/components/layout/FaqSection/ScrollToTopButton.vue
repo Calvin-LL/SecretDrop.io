@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Button from "@/components/shared/Button.vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import Button from "@/components/shared/Button.vue";
 
 const show = ref(false);
 

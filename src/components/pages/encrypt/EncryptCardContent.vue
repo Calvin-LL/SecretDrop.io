@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
-
 import CardError from "@/CardError";
-import { TextAnimator } from "@/TextAnimator";
 import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
 import CardErrorBoundary from "@/components/shared/CardErrorBoundary/CardErrorBoundary.vue";
 import CryptButtonBar from "@/components/shared/CryptButtonBar/CryptButtonBar.vue";
@@ -14,6 +12,7 @@ import TextResultArea from "@/components/shared/TextResultArea.vue";
 import { LATEST_VERSION, parseEncryptionKey, type EncryptionKey } from "@/core";
 import type { DownloadableText } from "@/core/DownloadableText";
 import { checkSubtleCryptoInCard, delay, getKeyFromUrlInCard } from "@/helpers";
+import { TextAnimator } from "@/TextAnimator";
 import type { FileContainer } from "@/types";
 
 const error = ref<Error>();
@@ -55,7 +54,7 @@ async function parseEncryptionKeyInCard(key: string): Promise<EncryptionKey> {
     throw new CardError(
       "Invalid key",
       "The key in the URL is invalid. Please make sure you have the correct URL.",
-      error as Error
+      error as Error,
     );
   }
 }
@@ -78,7 +77,7 @@ async function onEncryptClick() {
     throw new CardError(
       "Failed to encrypt",
       "Failed to encrypt the message. Please make sure you have the correct URL.",
-      error as Error
+      error as Error,
     );
   }
 }
@@ -122,7 +121,7 @@ async function encryptText() {
 
   loadingResult.value = true;
   textAnimator.startAnimation(
-    key.estimateEncryptedTextLength(message.value.length)
+    key.estimateEncryptedTextLength(message.value.length),
   );
 
   encryptedText = await key.encryptText(message.value);
@@ -136,7 +135,7 @@ async function encryptText() {
     encryptedMessage.value,
     () => {
       loadingResult.value = false;
-    }
+    },
   );
 }
 
@@ -157,7 +156,7 @@ async function encryptFile() {
       (async () => {
         const encryptedFile = await key.encryptFile(
           await file.file.arrayBuffer(),
-          file.file.name
+          file.file.name,
         );
 
         encryptedFile.download();

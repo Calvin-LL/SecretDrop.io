@@ -14,14 +14,14 @@ export class TextAnimator {
     this.animationStartTime = Date.now();
     this.stopFillElementWithRandomText = fillElementWithRandomText(
       predictedLength,
-      this.setText
+      this.setText,
     );
   }
 
   endAnimation(
     encryptedText: string,
     elementText: string,
-    onFinish?: () => void
+    onFinish?: () => void,
   ) {
     const endTime = Date.now();
     const timeTaken = endTime - this.animationStartTime;
@@ -35,7 +35,7 @@ export class TextAnimator {
       encryptedText,
       remainingTime,
       this.setText,
-      onFinish
+      onFinish,
     );
   }
 
@@ -50,7 +50,7 @@ export function animateAddTextInElement(
   addedString: string,
   duration = 500,
   onUpdate?: (newString: string) => void,
-  onFinish?: () => void
+  onFinish?: () => void,
 ): () => void {
   const stringLength = addedString.length;
   const startTimestamp = Date.now();
@@ -59,8 +59,8 @@ export function animateAddTextInElement(
     onUpdate?.(
       fillStringWithRandom(
         startingString,
-        (startingString + addedString).length
-      )
+        (startingString + addedString).length,
+      ),
     );
   }
 
@@ -89,7 +89,7 @@ function animateTextTransition(
   finalString: string,
   duration = 500,
   onUpdate?: (newString: string) => void,
-  onFinish?: () => void
+  onFinish?: () => void,
 ): () => void {
   const initialLength = startingString.length;
   const targetLength = finalString.length;
@@ -124,7 +124,7 @@ function animateTextTransition(
 
 function fillElementWithRandomText(
   length = 0,
-  onUpdate?: (newString: string) => void
+  onUpdate?: (newString: string) => void,
 ): () => void {
   const intervalId = setInterval(() => {
     onUpdate?.(getRandomStringOfLength(length));
@@ -135,7 +135,7 @@ function fillElementWithRandomText(
 
 function fillStringWithRandom(
   shownString: string,
-  desiredLength: number
+  desiredLength: number,
 ): string {
   return (
     shownString + getRandomStringOfLength(desiredLength - shownString.length)

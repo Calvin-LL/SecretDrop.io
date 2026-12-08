@@ -1,9 +1,9 @@
 import { DownloadableFile } from "../DownloadableFile";
 import { getDecryptedFileName } from "../fileNames";
+import { bufferToUint8 } from "../helpers";
+import { V1_VERSION_CODE } from "./constants";
 import { PlainFile } from "./PlainFile";
 import { PrivateKey } from "./PrivateKey";
-import { V1_VERSION_CODE } from "./constants";
-import { bufferToUint8 } from "../helpers";
 
 export class EncryptedFile extends DownloadableFile {
   constructor(buffer: ArrayBuffer, name: string) {

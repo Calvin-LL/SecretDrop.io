@@ -2,12 +2,10 @@
 import { fromEvent } from "file-selector";
 import { v4 as uuid } from "uuid";
 import { onBeforeUnmount, onMounted, ref } from "vue";
-
-import FilePreview from "./FilePreview.vue";
-
 import AnimatedLogo from "@/components/shared/AnimatedLogo.vue";
 import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 import type { FileContainer } from "@/types";
+import FilePreview from "./FilePreview.vue";
 
 const props = defineProps<{
   color: "green" | "red" | "black";
@@ -56,7 +54,7 @@ async function addFilesFromEvent(event: Event) {
 function removeFile(file: FileContainer) {
   emit(
     "update:files",
-    props.files.filter((f) => f.id !== file.id)
+    props.files.filter((f) => f.id !== file.id),
   );
 }
 
