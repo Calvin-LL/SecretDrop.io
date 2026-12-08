@@ -3,21 +3,15 @@ export class TextAnimator {
   private stopAnimateTextTransition: () => void = () => {};
   private animationStartTime: number = 0;
 
-  constructor(
-    private readonly type: "encrypt" | "decrypt",
-    private readonly setText: (s: string) => void
-  ) {
-    this.setText = setText;
-  }
+  constructor(private readonly setText: (s: string) => void) {}
 
-  startAnimation(plainTextLength: number) {
+  /**
+   * @param predictedLength how long the final text is expected to be
+   */
+  startAnimation(predictedLength: number) {
     this.stopPreviousAnimation();
 
     this.animationStartTime = Date.now();
-    const predictedLength =
-      this.type === "encrypt"
-        ? getPredictedLengthOfEncryptedString(plainTextLength)
-        : getPredictedLengthOfDecryptedString(plainTextLength);
     this.stopFillElementWithRandomText = fillElementWithRandomText(
       predictedLength,
       this.setText
@@ -157,12 +151,4 @@ function getRandomStringOfLength(length: number): string {
     result += characters.charAt(Math.floor(Math.random() * charactersLength));
   }
   return result;
-}
-
-function getPredictedLengthOfEncryptedString(messageLength: number): number {
-  return Math.ceil(1.33 * messageLength) + 104;
-}
-
-function getPredictedLengthOfDecryptedString(stringLength: number): number {
-  return Math.ceil((stringLength - 104) / 1.33);
 }

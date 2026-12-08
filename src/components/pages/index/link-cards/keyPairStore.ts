@@ -1,6 +1,6 @@
-import { KeyPair } from "@/core/v1/KeyPair";
+import { generateKeyPair } from "@/core";
 
-const keyPair = import.meta.env.SSR ? undefined : new KeyPair();
+const keyPair = import.meta.env.SSR ? undefined : generateKeyPair();
 
-export const publicKeyString = keyPair?.publicKey.toString() ?? "";
-export const privateKeyString = keyPair?.privateKey.toString() ?? "";
+export const publicKeyString = keyPair?.encryptionKey.toString() ?? "";
+export const privateKeyString = keyPair?.decryptionKey.toString() ?? "";

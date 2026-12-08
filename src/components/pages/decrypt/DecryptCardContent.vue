@@ -10,11 +10,13 @@ import FileDrop from "@/components/shared/FileDrop/FileDrop.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import OrText from "@/components/shared/OrText.vue";
 import TextResultArea from "@/components/shared/TextResultArea.vue";
-import { EncryptedFile } from "@/core/v1/EncryptedFile";
-import { EncryptedText } from "@/core/v1/EncryptedText";
-import type { PlainText } from "@/core/v1/PlainText";
-import { PrivateKey } from "@/core/v1/PrivateKey";
-import { checkSubtleCryptoInCard } from "@/helpers";
+import {
+  parseDecryptionKey,
+  VersionMismatchError,
+  type DecryptionKey,
+} from "@/core";
+import type { DownloadableText } from "@/core/DownloadableText";
+import { checkSubtleCryptoInCard, getKeyFromUrlInCard } from "@/helpers";
 import type { FileContainer } from "@/types";
 
 const error = ref<Error>();
@@ -33,34 +35,32 @@ const type = computed(() => {
 });
 const decryptedMessage = ref("");
 
-let decrypterPrivateKey: PrivateKey;
-let decryptedText: PlainText;
+// a promise because the code for older keys is only downloaded when needed
+let decryptionKey: Promise<DecryptionKey>;
+let decryptedText: DownloadableText;
 
-onMounted(() => {
+onMounted(async () => {
   try {
-    const parsedHash = new URLSearchParams(document.location.hash.substring(1));
-    const privateKeyString = parsedHash.get("key");
-    if (!privateKeyString) {
-      throw new CardError(
-        "No key found",
-        "No key was found in the URL. Please make sure you have the correct URL."
-      );
-    }
-    try {
-      decrypterPrivateKey = new PrivateKey(privateKeyString);
-    } catch (error) {
-      throw new CardError(
-        "Invalid key",
-        "The key in the URL is invalid. Please make sure you have the correct URL.",
-        error as Error
-      );
-    }
+    decryptionKey = parseDecryptionKeyInCard(getKeyFromUrlInCard());
+    await decryptionKey;
 
     checkSubtleCryptoInCard();
   } catch (err) {
     error.value = err as Error;
   }
 });
+
+async function parseDecryptionKeyInCard(key: string): Promise<DecryptionKey> {
+  try {
+    return await parseDecryptionKey(key);
+  } catch (error) {
+    throw new CardError(
+      "Invalid key",
+      "The key in the URL is invalid. Please make sure you have the correct URL.",
+      error as Error
+    );
+  }
+}
 
 watch(message, () => {
   decryptedMessage.value = "";
@@ -77,6 +77,14 @@ async function onDecryptClick() {
         break;
     }
   } catch (error) {
+    if (error instanceof VersionMismatchError) {
+      throw new CardError(
+        "Wrong decryption link",
+        "This was encrypted with a different encryption link. Please use the decryption link that was generated together with that encryption link.",
+        error
+      );
+    }
+
     throw new CardError(
       "Failed to decrypt",
       "Failed to decrypt the message. Please make sure you have the correct URL and the message is not corrupted.",
@@ -91,7 +99,7 @@ function onDownloadClick() {
 
 async function onCopyClick() {
   try {
-    await navigator.clipboard.writeText(decryptedText.toString());
+    await navigator.clipboard.writeText(decryptedText.content);
 
     await showSnackbar("Link copied to clipboard");
   } catch (error) {
@@ -105,7 +113,7 @@ async function onEnterPressed() {
   }
 }
 
-const textAnimator = new TextAnimator("decrypt", (s) => {
+const textAnimator = new TextAnimator((s) => {
   decryptedMessage.value = s;
 });
 
@@ -120,19 +128,22 @@ async function decryptText() {
 
   textAnimator.stopPreviousAnimation();
 
-  const encryptedText = new EncryptedText(message.value.trim());
+  const key = await decryptionKey;
+  const encryptedMessage = message.value.trim();
 
   loadingResult.value = true;
-  textAnimator.startAnimation(message.value.length);
+  textAnimator.startAnimation(
+    key.estimateDecryptedTextLength(encryptedMessage.length)
+  );
 
-  decryptedText = await encryptedText.decrypt(decrypterPrivateKey);
+  decryptedText = await key.decryptText(encryptedMessage);
 
   if (currentSessionId !== sessionId) {
     return;
   }
 
   textAnimator.endAnimation(
-    decryptedText.toString(),
+    decryptedText.content,
     decryptedMessage.value,
     () => {
       loadingResult.value = false;
@@ -145,14 +156,15 @@ async function decryptFile() {
     return;
   }
 
+  const key = await decryptionKey;
+
   loadingResult.value = true;
 
   for (const file of files.value) {
-    const encryptedFile = new EncryptedFile(
+    const decryptedFile = await key.decryptFile(
       await file.file.arrayBuffer(),
       file.file.name
     );
-    const decryptedFile = await encryptedFile.decrypt(decrypterPrivateKey);
 
     decryptedFile.download();
   }

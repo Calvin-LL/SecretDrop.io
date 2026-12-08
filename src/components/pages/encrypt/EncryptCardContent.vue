@@ -10,12 +10,9 @@ import FileDrop from "@/components/shared/FileDrop/FileDrop.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import OrText from "@/components/shared/OrText.vue";
 import TextResultArea from "@/components/shared/TextResultArea.vue";
-import type { EncryptedText } from "@/core/v1/EncryptedText";
-import { KeyPair } from "@/core/v1/KeyPair";
-import { PlainFile } from "@/core/v1/PlainFile";
-import { PlainText } from "@/core/v1/PlainText";
-import { PublicKey } from "@/core/v1/PublicKey";
-import { checkSubtleCryptoInCard, delay } from "@/helpers";
+import { parseEncryptionKey, type EncryptionKey } from "@/core";
+import type { DownloadableText } from "@/core/DownloadableText";
+import { checkSubtleCryptoInCard, delay, getKeyFromUrlInCard } from "@/helpers";
 import type { FileContainer } from "@/types";
 
 const error = ref<Error>();
@@ -34,34 +31,32 @@ const type = computed(() => {
 });
 const encryptedMessage = ref("");
 
-let decrypterPublicKey: PublicKey;
-let encryptedText: EncryptedText;
+// a promise because the code for older keys is only downloaded when needed
+let encryptionKey: Promise<EncryptionKey>;
+let encryptedText: DownloadableText;
 
-onMounted(() => {
+onMounted(async () => {
   try {
-    const parsedHash = new URLSearchParams(document.location.hash.substring(1));
-    const publicKeyString = parsedHash.get("key");
-    if (!publicKeyString) {
-      throw new CardError(
-        "No key found",
-        "No key was found in the URL. Please make sure you have the correct URL."
-      );
-    }
-    try {
-      decrypterPublicKey = new PublicKey(publicKeyString);
-    } catch (error) {
-      throw new CardError(
-        "Invalid key",
-        "The key in the URL is invalid. Please make sure you have the correct URL.",
-        error as Error
-      );
-    }
+    encryptionKey = parseEncryptionKeyInCard(getKeyFromUrlInCard());
+    await encryptionKey;
 
     checkSubtleCryptoInCard();
   } catch (err) {
     error.value = err as Error;
   }
 });
+
+async function parseEncryptionKeyInCard(key: string): Promise<EncryptionKey> {
+  try {
+    return await parseEncryptionKey(key);
+  } catch (error) {
+    throw new CardError(
+      "Invalid key",
+      "The key in the URL is invalid. Please make sure you have the correct URL.",
+      error as Error
+    );
+  }
+}
 
 watch(message, () => {
   encryptedMessage.value = "";
@@ -92,7 +87,7 @@ function onDownloadClick() {
 
 async function onCopyClick() {
   try {
-    await navigator.clipboard.writeText(encryptedText.toString());
+    await navigator.clipboard.writeText(encryptedText.content);
 
     await showSnackbar("Link copied to clipboard");
   } catch (error) {
@@ -106,7 +101,7 @@ async function onEnterPressed() {
   }
 }
 
-const textAnimator = new TextAnimator("encrypt", (s) => {
+const textAnimator = new TextAnimator((s) => {
   encryptedMessage.value = s;
 });
 
@@ -121,23 +116,21 @@ async function encryptText() {
 
   textAnimator.stopPreviousAnimation();
 
-  const encrypterKeyPair = new KeyPair();
-  const plainText = new PlainText(message.value);
+  const key = await encryptionKey;
 
   loadingResult.value = true;
-  textAnimator.startAnimation(message.value.length);
-
-  encryptedText = await plainText.encrypt(
-    encrypterKeyPair.privateKey,
-    decrypterPublicKey
+  textAnimator.startAnimation(
+    key.estimateEncryptedTextLength(message.value.length)
   );
+
+  encryptedText = await key.encryptText(message.value);
 
   if (currentSessionId !== sessionId) {
     return;
   }
 
   textAnimator.endAnimation(
-    encryptedText.toString(),
+    encryptedText.content,
     encryptedMessage.value,
     () => {
       loadingResult.value = false;
@@ -150,6 +143,8 @@ async function encryptFile() {
     return;
   }
 
+  const key = await encryptionKey;
+
   loadingResult.value = true;
 
   const perFileMinTime = 3000 / files.value.length;
@@ -158,14 +153,9 @@ async function encryptFile() {
     await Promise.all([
       delay(perFileMinTime),
       (async () => {
-        const encrypterKeyPair = new KeyPair();
-        const plainFile = new PlainFile(
+        const encryptedFile = await key.encryptFile(
           await file.file.arrayBuffer(),
           file.file.name
-        );
-        const encryptedFile = await plainFile.encrypt(
-          encrypterKeyPair.privateKey,
-          decrypterPublicKey
         );
 
         encryptedFile.download();

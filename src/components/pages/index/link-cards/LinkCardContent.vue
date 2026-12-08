@@ -95,6 +95,14 @@ async function onCopyClick() {
   margin-bottom: 16px;
 
   & > a {
+    // A post-quantum encryption link is over 1600 characters long, so only its
+    // start is shown. Copying, downloading and clicking use the whole link.
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+
     font-family: "Roboto Mono", monospace;
 
     transition-property: color;

@@ -29,6 +29,19 @@ export function downloadAsTxt(s: string, filename: string): void {
   fileSaver.saveAs(blob, filename);
 }
 
+export function getKeyFromUrlInCard(): string {
+  const parsedHash = new URLSearchParams(document.location.hash.substring(1));
+  const key = parsedHash.get("key");
+  if (!key) {
+    throw new CardError(
+      "No key found",
+      "No key was found in the URL. Please make sure you have the correct URL."
+    );
+  }
+
+  return key;
+}
+
 export function checkSubtleCryptoInCard(): void {
   if (
     typeof window.crypto?.subtle?.importKey === "undefined" ||
