@@ -4,6 +4,7 @@
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["global_fetch_strictly_public"],
+  "routes": [{ "pattern": "secretdrop.io", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
