@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import vue from "@astrojs/vue";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,6 +17,7 @@ export default defineConfig({
     enabled: false,
   },
   vite: {
+    plugins: [tailwindcss()],
     resolve: {
       alias: {
         // Sass `@use "@/..."` is resolved by Vite, which does not read the

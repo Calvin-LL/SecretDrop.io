@@ -122,6 +122,10 @@
       <stop offset="1" stop-color="#011E24" />
     </linearGradient>
     <style>
+      /* Matches the page, so the browser keeps this document's background transparent in dark mode. */
+      :root {
+        color-scheme: light dark;
+      }
       @media (prefers-color-scheme: dark) {
       #c stop:nth-child(1) {
       stop-color: #5C828D;

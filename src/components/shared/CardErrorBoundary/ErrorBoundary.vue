@@ -25,6 +25,5 @@ onErrorCaptured((err) => {
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 </style>

@@ -1,0 +1,78 @@
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto-slab";
+@import "@fontsource/roboto-mono";
+@import "material-icons/iconfont/material-icons.css";
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+/*
+ * Every color is a semantic token with a light and a dark value, so markup and
+ * component styles never branch on the color scheme themselves.
+ */
+@theme static {
+  --font-sans: "Roboto", Arial, Helvetica, sans-serif;
+  --font-serif: "Roboto Slab", serif;
+  --font-mono: "Roboto Mono", monospace;
+
+  /* Page. The theme-color meta tags in Layout.astro repeat --color-surface. */
+  --color-surface: light-dark(#fdfffd, #171e17);
+  --color-surface-sunken: light-dark(#fafafa, #1f2a1f);
+
+  /* Text. */
+  --color-ink: light-dark(rgb(0 0 0 / 0.87), #fff);
+  --color-ink-muted: light-dark(rgb(0 0 0 / 0.54), rgb(255 255 255 / 0.7));
+  --color-link: light-dark(#1565c0, #42a5f5);
+  --color-link-visited: light-dark(#5e35b1, #b39ddb);
+
+  /* Opaque black or white, for mixing translucent overlays and borders. */
+  --color-contrast: light-dark(#000, #fff);
+
+  /* Status. */
+  --color-danger: light-dark(#d50000, #ff7070);
+  --color-danger-ring: light-dark(rgb(213 0 0 / 0.3), rgb(255 112 112 / 0.5));
+  --color-caution: light-dark(#b26a00, #ffca28);
+  --color-caution-surface: light-dark(
+    rgb(255 179 0 / 0.22),
+    rgb(255 179 0 / 0.18)
+  );
+
+  /*
+   * Encrypt is green and decrypt is red. The numbered tints are the base color
+   * with its lightness scaled 8, 16, 24, 32 and 40 percent of the way to
+   * white, used by the filled button gradients.
+   */
+  --color-encrypt: #43a047;
+  --color-encrypt-tint-1: rgb(73.68 175.96 78.08);
+  --color-encrypt-tint-2: rgb(87.44 184.84 91.63);
+  --color-encrypt-tint-3: rgb(103.4 191.52 107.19);
+  --color-encrypt-tint-4: rgb(119.36 198.2 122.75);
+  --color-encrypt-tint-5: rgb(135.32 204.88 138.31);
+  --color-encrypt-vivid: light-dark(#43a047, #00c853);
+  --color-encrypt-glow: light-dark(#00c853, #006000);
+  --color-encrypt-card: light-dark(#ebffeb, #004000);
+  --color-encrypt-card-highlight: light-dark(#f5fff5, rgb(0 99.68 0));
+
+  --color-decrypt: #e53935;
+  --color-decrypt-tint-1: rgb(231.08 72.84 69.16);
+  --color-decrypt-tint-2: rgb(233.16 88.68 85.32);
+  --color-decrypt-tint-3: rgb(235.24 104.52 101.48);
+  --color-decrypt-tint-4: rgb(237.32 120.36 117.64);
+  --color-decrypt-tint-5: rgb(239.4 136.2 133.8);
+  --color-decrypt-vivid: light-dark(#e53935, #d50000);
+  --color-decrypt-glow: light-dark(#d50000, #800000);
+  --color-decrypt-card: light-dark(#ffebeb, #560000);
+  --color-decrypt-card-highlight: light-dark(#fff5f5, rgb(119.92 0 0));
+
+  /* Fixed in both color schemes. */
+  --color-snackbar: #333;
+  --color-on-solid: #fff;
+  --color-scrim: rgb(0 0 0 / 0.4);
+  --color-veil: rgb(0 0 0 / 0.1);
+  --color-diagram-surface: #fff;
+  --color-button-glow: #00c853;
+}

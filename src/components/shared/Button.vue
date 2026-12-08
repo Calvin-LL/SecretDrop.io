@@ -71,12 +71,10 @@ const classes = computed(() => [
 </template>
 
 <style lang="scss" scoped>
-@use "sass:color";
-@use "@/scss/global";
-@use "@/scss/colors";
-@use "@/scss/transitions";
-@use "@/scss/shadows";
-@use "@/scss/button";
+@use "@/styles/mixins";
+@use "@/styles/transitions";
+@use "@/styles/shadows";
+@use "@/styles/button";
 
 .button {
   all: unset;
@@ -108,27 +106,19 @@ const classes = computed(() => [
 
   &.text-color-vivid {
     &.green {
-      color: colors.$theme-color;
-
-      @media (prefers-color-scheme: dark) {
-        color: colors.$theme-color-bright;
-      }
+      color: var(--color-encrypt-vivid);
     }
     &.red {
-      color: colors.$decrypt-color;
-
-      @media (prefers-color-scheme: dark) {
-        color: colors.$decrypt-color-bright;
-      }
+      color: var(--color-decrypt-vivid);
     }
   }
 
   &.text-color-primary {
-    @include global.primary-text-auto;
+    color: var(--color-ink);
   }
 
   &.text-color-secondary {
-    @include global.secondary-text-auto;
+    color: var(--color-ink-muted);
   }
 
   &.icon {
@@ -143,79 +133,43 @@ const classes = computed(() => [
 
   @media (hover: hover) {
     &:hover {
-      background-color: rgba(colors.$primary-text-color, 0.08);
-
-      @media (prefers-color-scheme: dark) {
-        background-color: rgba(colors.$primary-text-color-dark, 0.08);
-      }
+      background-color: mixins.alpha(var(--color-contrast), 8%);
 
       &.tinted.green {
-        background-color: rgba(colors.$theme-color, 0.08);
-
-        @media (prefers-color-scheme: dark) {
-          background-color: rgba(colors.$theme-color-bright, 0.08);
-        }
+        background-color: mixins.alpha(var(--color-encrypt-vivid), 8%);
       }
 
       &.tinted.red {
-        background-color: rgba(colors.$decrypt-color, 0.08);
-
-        @media (prefers-color-scheme: dark) {
-          background-color: rgba(colors.$decrypt-color-bright, 0.08);
-        }
+        background-color: mixins.alpha(var(--color-decrypt-vivid), 8%);
       }
     }
   }
 
   &:focus-visible {
-    background-color: rgba(colors.$primary-text-color, 0.12);
+    background-color: mixins.alpha(var(--color-contrast), 12%);
 
-    outline-color: colors.$primary-text-color;
+    outline-color: var(--color-ink);
     outline-style: solid;
     outline-width: 2px;
 
-    @media (prefers-color-scheme: dark) {
-      outline-color: colors.$primary-text-color-dark;
-    }
-
     &.tinted.green {
-      background-color: rgba(colors.$theme-color, 0.12);
-
-      @media (prefers-color-scheme: dark) {
-        background-color: rgba(colors.$theme-color-bright, 0.12);
-      }
+      background-color: mixins.alpha(var(--color-encrypt-vivid), 12%);
     }
 
     &.tinted.red {
-      background-color: rgba(colors.$decrypt-color, 0.12);
-
-      @media (prefers-color-scheme: dark) {
-        background-color: rgba(colors.$decrypt-color-bright, 0.12);
-      }
+      background-color: mixins.alpha(var(--color-decrypt-vivid), 12%);
     }
   }
 
   &:active {
-    background-color: rgba(colors.$primary-text-color, 0.24);
-
-    @media (prefers-color-scheme: dark) {
-      background-color: rgba(colors.$primary-text-color-dark, 0.24);
-    }
+    background-color: mixins.alpha(var(--color-contrast), 24%);
 
     &.tinted.green {
-      background-color: rgba(colors.$theme-color, 0.24);
-
-      @media (prefers-color-scheme: dark) {
-        background-color: rgba(colors.$theme-color-bright, 0.24);
-      }
+      background-color: mixins.alpha(var(--color-encrypt-vivid), 24%);
     }
 
     &.tinted.red {
-      background-color: rgba(colors.$decrypt-color, 0.24);
-
-      @media (prefers-color-scheme: dark) {
-        background-color: rgba(colors.$decrypt-color-bright, 0.24);
-      }
+      background-color: mixins.alpha(var(--color-decrypt-vivid), 24%);
     }
   }
 
@@ -227,11 +181,11 @@ const classes = computed(() => [
 
     @include button.raised(true);
     &.green {
-      @include button.filled(colors.$theme-color);
+      @include button.filled(encrypt);
     }
 
     &.red {
-      @include button.filled(colors.$decrypt-color);
+      @include button.filled(decrypt);
     }
 
     & > .icon {
@@ -242,20 +196,20 @@ const classes = computed(() => [
 
   &.raised.green {
     @include button.raised;
-    @include button.filled(colors.$theme-color);
+    @include button.filled(encrypt);
   }
 
   &.raised.red {
     @include button.raised;
-    @include button.filled(colors.$decrypt-color);
+    @include button.filled(decrypt);
   }
 
   &.filled.green {
-    @include button.filled(colors.$theme-color);
+    @include button.filled(encrypt);
   }
 
   &.filled.red {
-    @include button.filled(colors.$decrypt-color);
+    @include button.filled(decrypt);
   }
 
   &:not(.icon) > .icon {

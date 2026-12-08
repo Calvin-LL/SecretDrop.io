@@ -366,7 +366,7 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
 </div>
 
 <style lang="scss">
-  @use "@/scss/global";
+  @use "@/styles/mixins";
 
   #faq {
     position: relative;
@@ -381,8 +381,14 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
     margin-right: 16px;
 
     figure {
+      margin: 1em 40px;
+
       & > figcaption {
         text-align: center;
+      }
+
+      & > img + figcaption {
+        margin-top: 4px;
       }
 
       & > blockquote ~ figcaption {
@@ -394,8 +400,7 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       }
 
       blockquote {
-        margin-left: 0px;
-        margin-right: 0px;
+        margin: 1em 0;
 
         // show a gray line on the left
         p {
@@ -413,35 +418,43 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
             width: 4px;
             height: 100%;
 
-            background-color: rgba($color: #000, $alpha: 0.2);
-
-            @media (prefers-color-scheme: dark) {
-              background-color: rgba($color: #fff, $alpha: 0.2);
-            }
+            background-color: mixins.alpha(var(--color-contrast), 20%);
           }
         }
       }
     }
 
-    & > h1 {
-      font-weight: 500;
-      width: 100%;
-      max-width: 700px;
-    }
-
     & > div {
       width: 100%;
       max-width: 700px;
-      padding-left: 8px;
-      padding-right: 8px;
 
       & > h2 {
+        font-size: 1.5rem;
         font-weight: 500;
         margin-top: 48px;
+        margin-bottom: 0.83em;
 
         @media (max-width: 640px) {
           margin-top: 24px;
         }
+      }
+
+      p,
+      pre {
+        margin: 1em 0;
+      }
+
+      pre,
+      code {
+        font-family: monospace;
+        font-size: 0.8125rem;
+      }
+
+      sup {
+        position: static;
+        vertical-align: super;
+        font-size: smaller;
+        line-height: inherit;
       }
 
       a {
@@ -449,16 +462,11 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
         word-break: break-all;
       }
 
-      .icons {
-        margin: 2px;
-        background-color: grey;
-        max-width: 60px;
-      }
-
       img {
         width: 100%;
         height: auto;
-        background-color: white;
+        // The diagram is drawn for a white background in both color schemes.
+        background-color: var(--color-diagram-surface);
       }
     }
   }

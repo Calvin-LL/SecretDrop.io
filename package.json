@@ -40,6 +40,7 @@
     "@fontsource/roboto-mono": "^5.3.1",
     "@fontsource/roboto-slab": "^5.3.1",
     "@noble/post-quantum": "^0.7.1",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "elliptic": "^6.6.1",
     "file-icon-vectors": "^1.0.0",
@@ -49,6 +50,7 @@
     "lzutf8": "^0.6.3",
     "material-icons": "^1.13.14",
     "mime": "^4.1.2",
+    "tailwindcss": "^4.3.5",
     "uuid": "^14.0.3",
     "vue": "^3.5.47"
   },

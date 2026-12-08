@@ -25,8 +25,8 @@ defineProps<{
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
-@use "@/scss/transitions";
+@use "@/styles/mixins";
+@use "@/styles/transitions";
 
 .bottom-bar-container {
   position: relative;
@@ -35,7 +35,7 @@ defineProps<{
   height: 48px;
 
   & > .loading-bar {
-    @include global.absolute-overlay;
+    @include mixins.absolute-overlay;
 
     display: flex;
     justify-content: flex-start;
@@ -48,7 +48,7 @@ defineProps<{
     }
 
     & > .label {
-      @include global.secondary-text-auto;
+      color: var(--color-ink-muted);
 
       font-size: 1.1rem;
       font-weight: 400;

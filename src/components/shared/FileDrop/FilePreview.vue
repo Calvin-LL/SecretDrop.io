@@ -47,8 +47,8 @@ function removeFile() {
 </template>
 
 <style lang="scss" scoped>
+@use "@/styles/mixins";
 @use "file-icon-vectors/dist/file-icon-vivid.min.css";
-@use "@/scss/global";
 
 .file-preview {
   display: flex;
@@ -61,11 +61,7 @@ function removeFile() {
 
   border-radius: 16px;
 
-  background-color: rgba(#000, 0.1);
-
-  @media (prefers-color-scheme: dark) {
-    background-color: rgba(#fff, 0.1);
-  }
+  background-color: mixins.alpha(var(--color-contrast), 10%);
 
   & > .info {
     display: flex;
@@ -85,10 +81,10 @@ function removeFile() {
       line-break: anywhere;
 
       & > .filename {
-        @include global.primary-text-auto;
+        color: var(--color-ink);
       }
       & > .size {
-        @include global.secondary-text-auto;
+        color: var(--color-ink-muted);
 
         margin-top: 4px;
       }

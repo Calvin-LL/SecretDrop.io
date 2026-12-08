@@ -139,9 +139,8 @@ async function getFilesFromEvent(event: Event) {
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
-@use "@/scss/colors";
-@use "@/scss/transitions";
+@use "@/styles/mixins";
+@use "@/styles/transitions";
 
 .file-drop-container {
   width: 100%;
@@ -160,12 +159,12 @@ async function getFilesFromEvent(event: Event) {
     overflow: hidden;
 
     & > .loading-overlay {
-      @include global.flex-center;
-      @include global.absolute-overlay;
+      @include mixins.flex-center;
+      @include mixins.absolute-overlay;
 
       z-index: 1;
       border-radius: 16px;
-      background-color: rgba(#000000, 0.1);
+      background-color: var(--color-veil);
 
       & > .animated-logo-container {
         width: 70px;
@@ -173,7 +172,7 @@ async function getFilesFromEvent(event: Event) {
     }
 
     & > .file-drop-clickable {
-      @include global.flex-center;
+      @include mixins.flex-center;
 
       position: relative;
 
@@ -188,46 +187,27 @@ async function getFilesFromEvent(event: Event) {
       border-width: 3px;
       border-radius: 16px;
       border-style: dashed;
-      border-color: rgba(#000, 0.2);
+      border-color: mixins.alpha(var(--color-contrast), 20%);
 
       transition-property: background, border;
       transition-duration: transitions.$transition-duration-tiny;
       transition-timing-function: transitions.$transition-timing-function-standard;
 
-      @media (prefers-color-scheme: dark) {
-        border-color: rgba(#fff, 0.2);
-      }
-
       @media (hover: hover) {
         &:hover {
-          border-color: rgba(#000, 0.4);
-          background-color: rgba(#000, 0.1);
-
-          @media (prefers-color-scheme: dark) {
-            border-color: rgba(#fff, 0.4);
-            background-color: rgba(#fff, 0.1);
-          }
+          border-color: mixins.alpha(var(--color-contrast), 40%);
+          background-color: mixins.alpha(var(--color-contrast), 10%);
         }
       }
 
       &:focus-within {
-        border-color: #000;
-        background-color: rgba(#000, 0.1);
-
-        @media (prefers-color-scheme: dark) {
-          border-color: #fff;
-          background-color: rgba(#fff, 0.1);
-        }
+        border-color: var(--color-contrast);
+        background-color: mixins.alpha(var(--color-contrast), 10%);
       }
 
       &:active {
-        border-color: rgba(#000, 0.6);
-        background-color: rgba(#000, 0.2);
-
-        @media (prefers-color-scheme: dark) {
-          border-color: rgba(#fff, 0.6);
-          background-color: rgba(#fff, 0.2);
-        }
+        border-color: mixins.alpha(var(--color-contrast), 60%);
+        background-color: mixins.alpha(var(--color-contrast), 20%);
       }
 
       input {
@@ -263,21 +243,21 @@ async function getFilesFromEvent(event: Event) {
   align-items: center;
 
   &.green {
-    background-color: rgba(colors.$encrypt-color, 0.4);
+    background-color: mixins.alpha(var(--color-encrypt), 40%);
   }
 
   &.red {
-    background-color: rgba(colors.$decrypt-color, 0.4);
+    background-color: mixins.alpha(var(--color-decrypt), 40%);
   }
 
   &.black {
-    background-color: rgba(#000, 0.4);
+    background-color: var(--color-scrim);
   }
 
   & > .drop-text {
     pointer-events: none;
     font-size: 3rem;
-    color: colors.$primary-text-color-dark;
+    color: var(--color-on-solid);
   }
 }
 </style>

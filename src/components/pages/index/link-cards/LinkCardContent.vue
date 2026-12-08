@@ -83,10 +83,7 @@ async function onCopyClick() {
 </template>
 
 <style lang="scss" scoped>
-@use "@fontsource/roboto-mono";
-@use "@/scss/global";
-@use "@/scss/colors";
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 
 .link-card-url-container {
   padding-left: 8px;
@@ -102,7 +99,7 @@ async function onCopyClick() {
     line-clamp: 3;
     overflow: hidden;
 
-    font-family: "Roboto Mono", monospace;
+    font-family: var(--font-mono);
 
     transition-property: color;
     transition-duration: transitions.$transition-duration-small;
@@ -111,14 +108,10 @@ async function onCopyClick() {
     overflow-wrap: break-word;
     word-break: break-all;
 
-    color: colors.$link-text-color;
-
-    @media (prefers-color-scheme: dark) {
-      color: colors.$link-text-color-dark;
-    }
+    color: var(--color-link);
 
     &.loading {
-      @include global.primary-text-auto;
+      color: var(--color-ink);
 
       pointer-events: none;
       cursor: default;

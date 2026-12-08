@@ -1,0 +1,20 @@
+// A color token at the given opacity, for translucent overlays, borders and
+// shadows. For example: mixins.alpha(var(--color-contrast), 10%).
+@function alpha($color, $opacity) {
+  @return color-mix(in srgb, #{$color} #{$opacity}, transparent);
+}
+
+@mixin flex-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin absolute-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}

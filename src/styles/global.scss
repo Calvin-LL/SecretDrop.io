@@ -1,0 +1,39 @@
+// Site-wide styles. Colors and fonts come from the theme in global.css.
+
+html {
+  // The layout is tuned to the font's own line height.
+  line-height: normal;
+}
+
+body {
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+
+  min-width: 320px;
+  min-height: 100lvh;
+  overflow: auto;
+
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+    env(safe-area-inset-left);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+
+  &:visited {
+    color: var(--color-link-visited);
+  }
+}
+
+.icon {
+  user-select: none;
+}
+
+input,
+textarea,
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}

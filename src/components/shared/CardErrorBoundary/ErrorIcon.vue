@@ -12,8 +12,6 @@
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/colors";
-
 $swal2-icon-size: 5em;
 $swal2-icon-margin: 1.25em auto 1.875em;
 
@@ -35,11 +33,7 @@ $swal2-icon-margin: 1.25em auto 1.875em;
     display: none;
 
     &.swal2-error {
-      border-color: rgba(colors.$warning-color, 0.3);
-
-      @media (prefers-color-scheme: dark) {
-        border-color: rgba(colors.$warning-color-dark, 0.5);
-      }
+      border-color: var(--color-danger-ring);
 
       .swal2-x-mark {
         position: relative;
@@ -53,11 +47,7 @@ $swal2-icon-margin: 1.25em auto 1.875em;
         width: 2.9375em;
         height: 0.3125em;
         border-radius: 0.125em;
-        background-color: colors.$warning-color;
-
-        @media (prefers-color-scheme: dark) {
-          background-color: colors.$warning-color-dark;
-        }
+        background-color: var(--color-danger);
 
         &[class$="left"] {
           left: 1.0625em;

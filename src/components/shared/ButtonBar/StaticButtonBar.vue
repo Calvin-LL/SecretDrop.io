@@ -5,8 +5,7 @@
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 
 .botton-bar {
   display: flex;

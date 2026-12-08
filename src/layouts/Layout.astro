@@ -4,6 +4,8 @@ import Footer from "@/components/layout/Footer.astro";
 import FullScreenCenter from "@/components/layout/FullScreenCenter.vue";
 import Snackbar from "@/components/layout/Snackbar/Snackbar.vue";
 import TopBar from "@/components/layout/TopBar/TopBar.astro";
+import "@/styles/global.css";
+import "@/styles/global.scss";
 
 interface Props {
   title: string;
@@ -85,58 +87,3 @@ const { title } = Astro.props;
     <Snackbar client:idle />
   </body>
 </html>
-<style lang="scss" is:global>
-  @use "@/scss/colors";
-  @use "@/scss/global";
-  @use "@fontsource/roboto/300" as *;
-  @use "@fontsource/roboto/400" as *;
-  @use "@fontsource/roboto/500" as *;
-  @use "material-icons/iconfont/material-icons.css";
-
-  html {
-    @include global.primary-text-auto;
-    @include global.background-auto;
-
-    font-family: "Roboto", Arial, Helvetica, sans-serif;
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-
-    min-width: 320px;
-    min-height: 100lvh;
-    overflow: auto;
-
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
-      env(safe-area-inset-left);
-  }
-
-  a {
-    color: colors.$link-text-color;
-
-    @media (prefers-color-scheme: dark) {
-      color: colors.$link-text-color-dark;
-    }
-
-    &:visited {
-      color: colors.$link-text-color-visited;
-
-      @media (prefers-color-scheme: dark) {
-        color: colors.$link-text-color-visited-dark;
-      }
-    }
-  }
-
-  .icon {
-    user-select: none;
-  }
-
-  input,
-  textarea,
-  button,
-  select,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-</style>

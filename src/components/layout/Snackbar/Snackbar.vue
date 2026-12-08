@@ -17,13 +17,12 @@ import {
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
-@use "@/scss/colors";
-@use "@/scss/transitions";
-@use "@/scss/shadows";
+@use "@/styles/mixins";
+@use "@/styles/transitions";
+@use "@/styles/shadows";
 
 #snackbar-container {
-  @include global.flex-center;
+  @include mixins.flex-center;
 
   position: fixed;
   bottom: 0px;
@@ -64,8 +63,8 @@ import {
 
     box-sizing: border-box;
 
-    background-color: colors.$snackbar-background-color;
-    color: colors.$primary-text-color-dark;
+    background-color: var(--color-snackbar);
+    color: var(--color-on-solid);
 
     &.v-enter-active {
       transition-property: transform, opacity;

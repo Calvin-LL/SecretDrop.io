@@ -1,41 +1,41 @@
-@use "sass:color";
-@use "@/scss/colors";
-@use "@/scss/shadows";
-@use "@/scss/transitions";
+@use "shadows";
+@use "transitions";
 
 @mixin raised($fab: false) {
+  $glow: var(--color-button-glow);
+
   @if $fab {
-    @include shadows.shadow(6, colors.$theme-color-bright);
+    @include shadows.shadow(6, $glow);
 
     @media (hover: hover) {
       &:hover {
-        @include shadows.shadow(8, colors.$theme-color-bright);
+        @include shadows.shadow(8, $glow);
       }
     }
 
     &:focus-visible {
-      @include shadows.shadow(8, colors.$theme-color-bright);
+      @include shadows.shadow(8, $glow);
     }
 
     &:active {
-      @include shadows.shadow(12, colors.$theme-color-bright);
+      @include shadows.shadow(12, $glow);
     }
   }
 
-  @include shadows.shadow(1, colors.$theme-color-bright);
+  @include shadows.shadow(1, $glow);
 
   @media (hover: hover) {
     &:hover {
-      @include shadows.shadow(4, colors.$theme-color-bright);
+      @include shadows.shadow(4, $glow);
     }
   }
 
   &:focus-visible {
-    @include shadows.shadow(4, colors.$theme-color-bright);
+    @include shadows.shadow(4, $glow);
   }
 
   &:active {
-    @include shadows.shadow(8, colors.$theme-color-bright);
+    @include shadows.shadow(8, $glow);
   }
 }
 
@@ -60,23 +60,15 @@
   transition-timing-function: transitions.$transition-timing-function-standard;
 }
 
-@mixin filled($color) {
-  $color1: color.scale($color, $lightness: 8%);
-  $color2: color.scale($color, $lightness: 16%);
-  $color3: color.scale($color, $lightness: 24%);
-  $color4: color.scale($color, $lightness: 32%);
-  $color5: color.scale($color, $lightness: 40%);
+// $name is a color with numbered tints in the theme: "encrypt" or "decrypt".
+@mixin filled($name) {
+  $color: var(--color-#{$name});
+  $color1: var(--color-#{$name}-tint-1);
+  $color2: var(--color-#{$name}-tint-2);
+  $color3: var(--color-#{$name}-tint-3);
+  $color4: var(--color-#{$name}-tint-4);
+  $color5: var(--color-#{$name}-tint-5);
   $gradient-direction: to bottom;
-
-  // if color1 and color5 are the same, use darken instead
-  @if $color1 == $color5 {
-    $color1: color.scale($color, $lightness: -8%);
-    $color2: color.scale($color, $lightness: -16%);
-    $color3: color.scale($color, $lightness: -24%);
-    $color4: color.scale($color, $lightness: -32%);
-    $color5: color.scale($color, $lightness: -40%);
-    $gradient-direction: to top;
-  }
 
   position: relative;
   z-index: 1;
@@ -86,7 +78,7 @@
   border-style: solid;
   border-color: $color2;
   --buttonOverlayBorderRadius: calc(var(--buttonBorderRadius) - 0.8px);
-  color: white;
+  color: var(--color-on-solid);
 
   &::before {
     @include gradient-overlay(

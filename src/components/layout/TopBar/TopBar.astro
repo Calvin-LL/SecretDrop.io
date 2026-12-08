@@ -22,9 +22,6 @@ import FAQButton from "./FAQButton.vue";
 </div>
 
 <style lang="scss">
-  @use "@/scss/global";
-  @use "@/scss/colors";
-
   #top-bar {
     display: flex;
     justify-content: center;
@@ -84,12 +81,12 @@ import FAQButton from "./FAQButton.vue";
         & > .logo-text-link {
           all: unset;
 
-          @include global.primary-text-auto;
+          color: var(--color-ink);
 
           cursor: pointer;
 
           &:focus-visible {
-            outline-color: colors.$theme-color;
+            outline-color: var(--color-encrypt);
             outline-width: 2px;
             outline-style: solid;
             outline-offset: 8px;

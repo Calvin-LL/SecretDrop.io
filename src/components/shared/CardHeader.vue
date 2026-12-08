@@ -26,9 +26,6 @@ defineProps<{
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/colors";
-@use "@/scss/global";
-
 .card-header-container {
   width: 100%;
   box-sizing: border-box;
@@ -46,32 +43,28 @@ defineProps<{
     margin-bottom: 4px;
 
     & > .title {
+      font-size: 1.5rem;
       font-weight: 500;
-      margin: 0px;
     }
 
     & > .icon {
       margin-left: 8px;
 
       &.green {
-        color: colors.$encrypt-color;
+        color: var(--color-encrypt);
       }
 
       &.red {
-        color: colors.$decrypt-color;
+        color: var(--color-decrypt);
       }
     }
   }
 
   & > .subtitle {
-    @include global.secondary-text-auto;
+    color: var(--color-ink-muted);
 
     :deep(span.warning) {
-      color: colors.$warning-color;
-
-      @media (prefers-color-scheme: dark) {
-        color: colors.$warning-color-dark;
-      }
+      color: var(--color-danger);
     }
   }
 }

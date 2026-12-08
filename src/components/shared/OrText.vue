@@ -16,11 +16,10 @@ const root = ref<HTMLDivElement>();
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 
 .or-p {
-  @include global.secondary-text-auto;
+  color: var(--color-ink-muted);
 
   text-align: center;
   font-size: 1rem;

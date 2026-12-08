@@ -44,7 +44,7 @@ function scrollToTop() {
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 
 .button-container {
   position: fixed;

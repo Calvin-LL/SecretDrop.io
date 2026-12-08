@@ -26,11 +26,8 @@ defineProps<{
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/colors";
-@use "@/scss/global";
-
 .legacy-key-warning {
-  @include global.primary-text-auto;
+  color: var(--color-ink);
 
   display: flex;
   flex-direction: row;
@@ -43,41 +40,27 @@ defineProps<{
   padding: 12px;
 
   border-radius: 16px;
-  background-color: colors.$caution-background;
-
-  @media (prefers-color-scheme: dark) {
-    background-color: colors.$caution-background-dark;
-  }
+  background-color: var(--color-caution-surface);
 
   & > .icon {
     flex-shrink: 0;
 
-    color: colors.$caution-color;
-
-    @media (prefers-color-scheme: dark) {
-      color: colors.$caution-color-dark;
-    }
+    color: var(--color-caution);
   }
 
   h3 {
     font-size: 1rem;
     font-weight: 500;
-    margin: 0px;
     margin-top: 2px;
     margin-bottom: 4px;
   }
 
   p {
     font-size: 0.9rem;
-    margin: 0px;
   }
 
   a {
-    color: colors.$link-text-color;
-
-    @media (prefers-color-scheme: dark) {
-      color: colors.$link-text-color-dark;
-    }
+    color: var(--color-link);
   }
 }
 </style>

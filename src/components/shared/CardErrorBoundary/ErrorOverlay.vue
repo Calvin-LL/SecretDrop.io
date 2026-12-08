@@ -23,10 +23,10 @@ function refresh() {
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/global";
+@use "@/styles/mixins";
 
 .error-overlay {
-  @include global.flex-center;
+  @include mixins.flex-center;
 
   height: 100%;
   width: 100%;
@@ -36,13 +36,13 @@ function refresh() {
   pointer-events: all;
 
   & > h3 {
-    @include global.primary-text-auto;
+    color: var(--color-ink);
 
     font-size: 1.6rem;
     font-weight: 500;
     text-align: center;
 
-    margin-top: 0px;
+    margin-bottom: 1em;
     margin-left: 16px;
     margin-right: 16px;
   }

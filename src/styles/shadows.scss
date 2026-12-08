@@ -1,11 +1,12 @@
 // from https://github.com/material-components/material-components-web/blob/cd7f8cace629d46c7612b12f6e0100eee83eac49/packages/mdc-elevation/_elevation-theme.scss
 
 @use "sass:map";
+@use "mixins";
 
 $baseline-color: black;
-$umbra-opacity: 0.2;
-$penumbra-opacity: 0.14;
-$ambient-opacity: 0.12;
+$umbra-opacity: 20%;
+$penumbra-opacity: 14%;
+$ambient-opacity: 12%;
 
 $umbra-map: (
   0: "0px 0px 0px 0px",
@@ -91,17 +92,14 @@ $ambient-map: (
   24: "0px 9px 46px 8px",
 );
 
+// $color is any CSS color, including a var(--color-*) token.
 @mixin shadow($elevation, $color: $baseline-color) {
   $umbra-z-value: map.get($umbra-map, $elevation);
   $penumbra-z-value: map.get($penumbra-map, $elevation);
   $ambient-z-value: map.get($ambient-map, $elevation);
 
-  $umbra-color: rgba($color, $umbra-opacity);
-  $penumbra-color: rgba($color, $penumbra-opacity);
-  $ambient-color: rgba($color, $ambient-opacity);
-
   box-shadow:
-    #{$umbra-z-value} $umbra-color,
-    #{$penumbra-z-value} $penumbra-color,
-    #{$ambient-z-value} $ambient-color;
+    #{$umbra-z-value} mixins.alpha($color, $umbra-opacity),
+    #{$penumbra-z-value} mixins.alpha($color, $penumbra-opacity),
+    #{$ambient-z-value} mixins.alpha($color, $ambient-opacity);
 }

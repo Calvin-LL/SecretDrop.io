@@ -59,5 +59,5 @@ function removeRootMaxHeight() {
 </template>
 
 <style lang="scss" scoped>
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 </style>

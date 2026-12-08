@@ -76,10 +76,7 @@ function updateTextAreaHeight() {
 </template>
 
 <style lang="scss" scoped>
-@use "@fontsource/roboto-slab";
-@use "@fontsource/roboto-mono";
-@use "@/scss/global";
-@use "@/scss/transitions";
+@use "@/styles/transitions";
 
 .textarea-container {
   padding-left: 8px;
@@ -87,7 +84,7 @@ function updateTextAreaHeight() {
   padding-bottom: 8px;
 
   & > textarea {
-    @include global.primary-text-auto;
+    color: var(--color-ink);
 
     width: 100%;
     min-height: 100px;
@@ -104,15 +101,15 @@ function updateTextAreaHeight() {
 
     background-color: transparent;
 
-    font-family: "Roboto Slab", serif;
+    font-family: var(--font-serif);
     word-break: break-all;
     line-break: anywhere;
 
     font-size: 1rem;
 
     &::placeholder {
-      @include global.secondary-text-auto;
-      font-family: "Roboto Slab", serif;
+      color: var(--color-ink-muted);
+      font-family: var(--font-serif);
     }
 
     &.big {
@@ -120,7 +117,7 @@ function updateTextAreaHeight() {
     }
 
     &.monospace {
-      font-family: "Roboto Mono", monospace;
+      font-family: var(--font-mono);
     }
   }
 }
