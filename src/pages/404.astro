@@ -1,0 +1,33 @@
+---
+import Card from "@/components/shared/Card.astro";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+---
+
+<Layout title="Page Not Found - SecretDrop.io">
+  <div id="not-found">
+    <Card
+      id="not-found-card"
+      color="red"
+      icon="link_off"
+      iconStyle="round"
+      title="Page not found"
+    >
+      <span slot="subtitle">
+        There is nothing at this address. If you followed an encryption or
+        decryption link, part of it may be missing.{" "}
+        <a href="/">Generate a new key pair</a>
+      </span>
+    </Card>
+  </div>
+</Layout>
+
+<style lang="scss">
+  #not-found {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+  }
+</style>

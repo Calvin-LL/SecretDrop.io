@@ -20,9 +20,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "deploy": "astro build && wrangler deploy",
+    "astro": "astro",
+    "generate-types": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/vue": "^7.1.6",
     "@fontsource/roboto": "^5.3.1",
     "@fontsource/roboto-mono": "^5.3.1",
@@ -49,6 +52,7 @@
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.1",
+    "wrangler": "^4.171.1"
   }
 }
