@@ -7,10 +7,12 @@ import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
 import CardErrorBoundary from "@/components/shared/CardErrorBoundary/CardErrorBoundary.vue";
 import CryptButtonBar from "@/components/shared/CryptButtonBar/CryptButtonBar.vue";
 import FileDrop from "@/components/shared/FileDrop/FileDrop.vue";
+import LegacyKeyWarning from "@/components/shared/LegacyKeyWarning.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import OrText from "@/components/shared/OrText.vue";
 import TextResultArea from "@/components/shared/TextResultArea.vue";
 import {
+  LATEST_VERSION,
   parseDecryptionKey,
   VersionMismatchError,
   type DecryptionKey,
@@ -20,6 +22,7 @@ import { checkSubtleCryptoInCard, getKeyFromUrlInCard } from "@/helpers";
 import type { FileContainer } from "@/types";
 
 const error = ref<Error>();
+const isLegacyKey = ref(false);
 
 const loadingResult = ref(false);
 const message = ref("");
@@ -42,7 +45,7 @@ let decryptedText: DownloadableText;
 onMounted(async () => {
   try {
     decryptionKey = parseDecryptionKeyInCard(getKeyFromUrlInCard());
-    await decryptionKey;
+    isLegacyKey.value = (await decryptionKey).version < LATEST_VERSION;
 
     checkSubtleCryptoInCard();
   } catch (err) {
@@ -182,6 +185,7 @@ function onClearClick() {
 
 <template>
   <CardErrorBoundary :error="error">
+    <LegacyKeyWarning v-if="isLegacyKey" type="decrypt" />
     <MessageTextArea
       v-model:message="message"
       placeholder="Paste the encrypted message here"

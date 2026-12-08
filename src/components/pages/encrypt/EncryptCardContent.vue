@@ -7,15 +7,17 @@ import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
 import CardErrorBoundary from "@/components/shared/CardErrorBoundary/CardErrorBoundary.vue";
 import CryptButtonBar from "@/components/shared/CryptButtonBar/CryptButtonBar.vue";
 import FileDrop from "@/components/shared/FileDrop/FileDrop.vue";
+import LegacyKeyWarning from "@/components/shared/LegacyKeyWarning.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import OrText from "@/components/shared/OrText.vue";
 import TextResultArea from "@/components/shared/TextResultArea.vue";
-import { parseEncryptionKey, type EncryptionKey } from "@/core";
+import { LATEST_VERSION, parseEncryptionKey, type EncryptionKey } from "@/core";
 import type { DownloadableText } from "@/core/DownloadableText";
 import { checkSubtleCryptoInCard, delay, getKeyFromUrlInCard } from "@/helpers";
 import type { FileContainer } from "@/types";
 
 const error = ref<Error>();
+const isLegacyKey = ref(false);
 
 const loadingResult = ref(false);
 const message = ref("");
@@ -38,7 +40,7 @@ let encryptedText: DownloadableText;
 onMounted(async () => {
   try {
     encryptionKey = parseEncryptionKeyInCard(getKeyFromUrlInCard());
-    await encryptionKey;
+    isLegacyKey.value = (await encryptionKey).version < LATEST_VERSION;
 
     checkSubtleCryptoInCard();
   } catch (err) {
@@ -176,6 +178,7 @@ function onClearClick() {
 
 <template>
   <CardErrorBoundary :error="error">
+    <LegacyKeyWarning v-if="isLegacyKey" type="encrypt" />
     <MessageTextArea
       v-model:message="message"
       placeholder="Enter your message here"

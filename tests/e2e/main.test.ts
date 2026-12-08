@@ -6,6 +6,7 @@ import {
   type Page,
 } from "@playwright/test";
 import type stream from "node:stream";
+import vectors from "../unit/fixtures/vectors.json" with { type: "json" };
 
 test.describe("link download", () => {
   for (const type of ["encrypt", "decrypt"]) {
@@ -90,6 +91,83 @@ test("encrypt then decrypt text", async ({ page, context }) => {
 
   expect(await downloadAndGetContent(decryptPage)).toBe(decryptedMessage);
   expect(decryptedMessage).toBe(message);
+});
+
+test("new links are not older links", async ({ page, context }) => {
+  await page.goto("/");
+
+  await page.waitForSelector(".loading-bar", { state: "detached" });
+
+  for (const type of ["encrypt", "decrypt"]) {
+    const link = await page
+      .locator(`#${type}ion-link-card a`)
+      .getAttribute("href");
+    const linkPage = await context.newPage();
+    await astroGoto(linkPage, link!);
+
+    // the key in a new link starts with the version byte 2
+    expect(link).toContain("#key=A");
+    await expect(linkPage.locator("textarea:not([readonly])")).toBeVisible();
+    await expect(linkPage.locator(".legacy-key-warning")).toHaveCount(0);
+  }
+});
+
+test.describe("older v1 links", () => {
+  test("still encrypt and decrypt, with a warning", async ({ context }) => {
+    const encryptPage = await context.newPage();
+    await astroGoto(encryptPage, `/encrypt#key=${vectors.v1.encryptionKey}`);
+
+    await expect(encryptPage.locator(".legacy-key-warning")).toContainText(
+      "This is an older encryption link"
+    );
+
+    await encryptPage.locator("textarea:not([readonly])").fill(vectors.message);
+    await encryptPage.locator("button").filter({ hasText: "encrypt" }).click();
+    await encryptPage.waitForSelector(".loading-bar", {
+      state: "detached",
+      timeout: 120 * 1000,
+    });
+    const encryptedMessage = await encryptPage
+      .locator("textarea[readonly]")
+      .inputValue();
+
+    expect(encryptedMessage.startsWith("1.")).toBe(true);
+
+    const decryptPage = await context.newPage();
+    await astroGoto(decryptPage, `/decrypt#key=${vectors.v1.decryptionKey}`);
+
+    await expect(decryptPage.locator(".legacy-key-warning")).toContainText(
+      "This is an older decryption link"
+    );
+
+    // one message from just now, one from before v2 existed
+    for (const encrypted of [encryptedMessage, vectors.v1.encryptedText]) {
+      await decryptPage.locator("textarea:not([readonly])").fill(encrypted);
+      await decryptPage
+        .locator("button")
+        .filter({ hasText: "decrypt" })
+        .click();
+
+      // the input is read-only too while decrypting, so name the result
+      await expect(
+        decryptPage.locator(".result-container textarea")
+      ).toHaveValue(vectors.message, { timeout: 120 * 1000 });
+      await decryptPage.waitForSelector(".loading-bar", { state: "detached" });
+    }
+  });
+
+  test("say so when given a message for a newer link", async ({ page }) => {
+    await astroGoto(page, `/decrypt#key=${vectors.v1.decryptionKey}`);
+
+    await page
+      .locator("textarea:not([readonly])")
+      .fill(vectors.v2.encryptedText);
+    await page.locator("button").filter({ hasText: "decrypt" }).click();
+
+    await expect(page.locator(".error-overlay")).toContainText(
+      "Wrong decryption link"
+    );
+  });
 });
 
 test("encrypt then decrypt files", async ({ page, context }) => {
