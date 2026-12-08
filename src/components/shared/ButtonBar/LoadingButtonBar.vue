@@ -26,7 +26,6 @@ defineProps<{
 
 <style lang="scss" scoped>
 @use "@/styles/mixins";
-@use "@/styles/transitions";
 
 .bottom-bar-container {
   position: relative;

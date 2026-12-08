@@ -76,8 +76,6 @@ function updateTextAreaHeight() {
 </template>
 
 <style lang="scss" scoped>
-@use "@/styles/transitions";
-
 .textarea-container {
   padding-left: 8px;
   padding-right: 8px;

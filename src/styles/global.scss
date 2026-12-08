@@ -1,5 +1,7 @@
 // Site-wide styles. Colors and fonts come from the theme in global.css.
 
+@use "transitions";
+
 html {
   // The layout is tuned to the font's own line height.
   line-height: normal;
@@ -36,4 +38,34 @@ button,
 select,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+// Classes for Vue <Transition name="collapse"> and <Transition name="opacity">.
+.collapse-enter-active {
+  transition-property: max-height;
+  transition-duration: transitions.$transition-duration-small;
+  transition-timing-function: transitions.$transition-timing-function-deceleration;
+}
+
+.collapse-leave-active {
+  transition-property: max-height;
+  transition-duration: transitions.$transition-duration-small;
+  transition-timing-function: transitions.$transition-timing-function-acceleration;
+}
+
+.collapse-enter-from,
+.collapse-leave-to {
+  max-height: 0px !important;
+}
+
+.opacity-enter-active,
+.opacity-leave-active {
+  transition-property: opacity;
+  transition-duration: transitions.$transition-duration-small;
+  transition-timing-function: transitions.$transition-timing-function-standard;
+}
+
+.opacity-enter-from,
+.opacity-leave-to {
+  opacity: 0;
 }

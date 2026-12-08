@@ -5,8 +5,6 @@
 </template>
 
 <style lang="scss" scoped>
-@use "@/styles/transitions";
-
 .botton-bar {
   display: flex;
   flex-direction: row;

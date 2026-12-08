@@ -16,8 +16,6 @@ const root = ref<HTMLDivElement>();
 </template>
 
 <style lang="scss" scoped>
-@use "@/styles/transitions";
-
 .or-p {
   color: var(--color-ink-muted);
 

@@ -1,7 +1,8 @@
 @import "@fontsource-variable/roboto";
 @import "@fontsource-variable/roboto-slab";
 @import "@fontsource-variable/roboto-mono";
-@import "material-icons/iconfont/material-icons.css";
+@import "material-icons/iconfont/outlined.css";
+@import "material-icons/iconfont/round.css";
 @import "tailwindcss";
 
 :root {
