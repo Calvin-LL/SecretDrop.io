@@ -1,4 +1,5 @@
 import { DownloadableFile } from "../DownloadableFile";
+import { getDecryptedFileName } from "../fileNames";
 import { PlainFile } from "./PlainFile";
 import { PrivateKey } from "./PrivateKey";
 import { V1_VERSION_CODE } from "./constants";
@@ -17,20 +18,8 @@ export class EncryptedFile extends DownloadableFile {
   async decrypt(privateKey: PrivateKey): Promise<PlainFile> {
     const encryptedBuffer = new Uint8Array(this.buffer, 1);
     const decryptedFileBuffer = await privateKey.decryptBuffer(encryptedBuffer);
-    const decryptedFileName = EncryptedFile.getDecryptedFileName(this.name);
+    const decryptedFileName = getDecryptedFileName(this.name);
 
     return new PlainFile(decryptedFileBuffer, decryptedFileName);
-  }
-
-  static getDecryptedFileName(name: string): string {
-    if (name) {
-      if (name.includes("encrypted-")) {
-        return name.replace("encrypted-", "");
-      } else {
-        return name;
-      }
-    } else {
-      return "decrypted";
-    }
   }
 }
