@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
+import AnimatedSafe from "@/components/shared/AnimatedSafe.vue";
 import CardButtomBar from "@/components/shared/DownloadCopyBottonBar/DownloadCopyBottonBar.vue";
 import { downloadAsTxt } from "@/helpers";
 import { animateAddTextInElement } from "@/TextAnimator";
+import AssemblingKey from "./AssemblingKey.vue";
 
 const props = defineProps<{
   keyString: string;
@@ -75,11 +77,20 @@ async function onCopyClick() {
     </a>
   </div>
   <CardButtomBar
-    loading-text="Generating key on this device "
+    loading-text="Generating key on this device"
     :loading="isLoading"
     @download-click="onDownloadClick"
     @copy-click="onCopyClick"
-  />
+  >
+    <template #loading-icon>
+      <AnimatedSafe
+        v-if="cardType === 'encrypt'"
+        assemble
+        :running="!!fullUrl"
+      />
+      <AssemblingKey v-else :running="!!fullUrl" />
+    </template>
+  </CardButtomBar>
 </template>
 
 <style lang="scss" scoped>

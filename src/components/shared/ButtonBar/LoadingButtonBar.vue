@@ -12,8 +12,10 @@ defineProps<{
   <div class="bottom-bar-container">
     <Transition name="opacity">
       <div v-if="loading" class="loading-bar">
-        <div class="animated-safe-container">
-          <AnimatedSafe />
+        <div class="loading-icon" aria-hidden="true">
+          <slot name="loading-icon">
+            <AnimatedSafe class="animated-safe" />
+          </slot>
         </div>
         <div class="label">{{ loadingText }}</div>
       </div>
@@ -40,14 +42,20 @@ defineProps<{
     justify-content: flex-start;
     align-items: center;
 
-    & > .animated-safe-container {
-      width: 50px;
-      margin-left: 8px;
+    & > .loading-icon {
+      flex: none;
       margin-right: 8px;
+
+      .animated-safe {
+        display: block;
+        width: 50px;
+        margin-left: 8px;
+      }
     }
 
     & > .label {
       color: var(--color-ink-muted);
+      text-wrap: balance;
 
       font-size: 1.1rem;
       font-weight: 400;

@@ -14,6 +14,9 @@ defineProps<{
     <slot />
   </StaticButtonBar>
   <LoadingButtonBar :loading="loading" :loading-text="loadingText" v-else>
+    <template #loading-icon>
+      <slot name="loading-icon" />
+    </template>
     <slot />
   </LoadingButtonBar>
 </template>

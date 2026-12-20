@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import MetalGradients from "@/components/shared/MetalGradients.vue";
+
+defineProps<{
+  running: boolean;
+}>();
+</script>
+
+<template>
+  <svg
+    viewBox="0 0 88 76"
+    width="56"
+    class="assembly"
+    :class="{ running }"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  >
+    <defs>
+      <MetalGradients prefix="key" finish="gold" />
+      <!-- Both halves of the ring share one continuous reflection. -->
+      <linearGradient
+        v-for="metal in ['gold', 'rim']"
+        :key="metal"
+        :id="'key-ring-' + metal"
+        :href="'#key-' + metal"
+        gradientUnits="userSpaceOnUse"
+        x1="24"
+        x2="24"
+        y1="20"
+        y2="56"
+        gradientTransform="rotate(38 24 38)"
+      />
+    </defs>
+
+    <g
+      class="key"
+      fill="url(#key-gold)"
+      stroke="url(#key-rim)"
+      stroke-width="4"
+    >
+      <!-- Slide the shaft into the ring and insert each tooth from below. -->
+      <path
+        class="part"
+        style="--from: translateY(20px); --delay: 680ms"
+        d="M55 42V53Q55 55 57 55H62Q64 55 64 53V42Z"
+      />
+      <path
+        class="part"
+        style="--from: translateY(20px); --delay: 840ms"
+        d="M72 42V55Q72 57 74 57H79Q81 57 81 55V42Z"
+      />
+      <path
+        class="part"
+        style="--from: translateX(18px) scaleX(0); --delay: 370ms"
+        d="M36 45V31H77Q81 31 81 35V45Z"
+      />
+      <g fill="url(#key-ring-gold)" stroke="url(#key-ring-rim)">
+        <path
+          class="part loose"
+          style="--from: translate(-4px, -12px); --delay: 80ms"
+          d="M6 38A18 18 0 0 1 42 38M32 38A8 8 0 0 0 16 38"
+        />
+        <path
+          class="part loose"
+          style="--from: translate(4px, 12px)"
+          d="M6 38A18 18 0 0 0 42 38M32 38A8 8 0 0 1 16 38"
+        />
+      </g>
+      <rect
+        class="part collar"
+        style="--from: translateY(-26px); --delay: 990ms"
+        x="39"
+        y="27"
+        width="10"
+        height="22"
+        rx="4"
+      />
+    </g>
+  </svg>
+</template>
+
+<style scoped>
+.assembly {
+  display: block;
+  margin-inline: 8px;
+}
+
+.key {
+  transform-origin: 44px 38px;
+  transform: rotate(-38deg);
+}
+
+.collar {
+  filter: drop-shadow(0 0.5px 0.5px rgba(0, 0, 0, 0.25));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Start with the link reveal, even when hydration takes a while. */
+  .assembly:not(.running) * {
+    animation-play-state: paused;
+  }
+
+  .part {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: assemble 400ms cubic-bezier(0.3, 0, 0.2, 1.4) var(--delay, 0ms)
+      both;
+  }
+
+  .loose {
+    --initial-opacity: 1;
+  }
+
+  .key {
+    animation: turn 500ms cubic-bezier(0.3, 1.4, 0.5, 1) 1250ms both;
+  }
+}
+
+@keyframes assemble {
+  from {
+    transform: var(--from);
+    opacity: var(--initial-opacity, 0);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(0);
+  }
+}
+</style>

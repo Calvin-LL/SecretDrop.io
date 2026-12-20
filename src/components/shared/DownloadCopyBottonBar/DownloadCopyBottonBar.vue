@@ -17,6 +17,9 @@ const emit = defineEmits<{
 
 <template>
   <ButtonBar :loading="loading" :loading-text="loadingText" :static="static">
+    <template #loading-icon>
+      <slot name="loading-icon" />
+    </template>
     <DownloadButton @click="emit('downloadClick', $event)" />
     <CopyButton @click="emit('copyClick', $event)" />
   </ButtonBar>
