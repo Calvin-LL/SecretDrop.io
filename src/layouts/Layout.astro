@@ -27,7 +27,10 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const image = preview?.image ?? defaultImage;
 const imageUrl = new URL(image.src, Astro.site);
 const alt = preview?.alt ?? "SecretDrop.io parachute and safe";
-const videoUrl = preview && new URL(preview.video, Astro.site);
+// Keep the asset hash, but serve the MP4 through the byte-range endpoint.
+const videoUrl =
+  preview &&
+  new URL(`/open-graph/${preview.video.split("/").at(-1)}`, Astro.site);
 ---
 
 <!doctype html>

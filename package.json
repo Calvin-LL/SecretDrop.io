@@ -25,7 +25,8 @@
     "generate-types": "wrangler types",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "astro check && vue-tsc --noEmit"
+    "check": "astro check && vue-tsc --noEmit",
+    "precheck": "npm run generate-types"
   },
   "browserslist": [
     "chrome >= 111",

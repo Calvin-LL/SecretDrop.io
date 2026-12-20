@@ -14,7 +14,7 @@ npm test         # unit tests, then browser tests against a production build
 npm run deploy   # build and deploy to Cloudflare Workers
 ```
 
-The site is an [Astro](https://astro.build) project that is fully prerendered and served as static assets from a Cloudflare Worker (see `wrangler.jsonc`).
+All [Astro](https://astro.build) pages are prerendered. Cloudflare serves them as static assets. The Worker handles Open Graph video requests under `/open-graph/` to support HTTP byte ranges.
 
 ## License
 
