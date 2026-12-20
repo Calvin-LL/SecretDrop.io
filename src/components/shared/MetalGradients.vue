@@ -38,11 +38,11 @@ defineProps<{
 <style scoped>
 @media (prefers-color-scheme: dark) {
   .rim-top {
-    stop-color: #5c828d;
+    stop-color: #7d8790;
   }
 
   .rim-bottom {
-    stop-color: #28464d;
+    stop-color: #505661;
   }
 }
 </style>
