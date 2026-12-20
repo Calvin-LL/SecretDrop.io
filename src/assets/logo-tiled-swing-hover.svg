@@ -128,10 +128,10 @@
       }
       @media (prefers-color-scheme: dark) {
       #c stop:nth-child(1) {
-      stop-color: #5C828D;
+      stop-color: #7D8790;
       }
       #c stop:nth-child(2) {
-      stop-color: #28464D;
+      stop-color: #505661;
       }
       }
     </style>
