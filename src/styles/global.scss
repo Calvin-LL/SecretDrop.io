@@ -40,22 +40,28 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-// Classes for Vue <Transition name="collapse"> and <Transition name="opacity">.
-.collapse-enter-active {
-  transition-property: max-height;
-  transition-duration: transitions.$transition-duration-small;
-  transition-timing-function: transitions.$transition-timing-function-deceleration;
+// Keep padding inside the grid row so the whole panel can shrink to zero.
+.collapse-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
 }
 
+.collapse-enter-active,
 .collapse-leave-active {
-  transition-property: max-height;
-  transition-duration: transitions.$transition-duration-small;
-  transition-timing-function: transitions.$transition-timing-function-acceleration;
+  overflow: clip;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: grid-template-rows, opacity;
+    transition-duration: transitions.$transition-duration-small;
+    transition-timing-function: transitions.$transition-timing-function-standard;
+  }
 }
 
 .collapse-enter-from,
 .collapse-leave-to {
-  max-height: 0px !important;
+  grid-template-rows: minmax(0, 0fr);
+  opacity: 0;
 }
 
 .opacity-enter-active,

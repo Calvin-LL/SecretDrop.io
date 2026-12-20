@@ -22,14 +22,39 @@ const emit = defineEmits<{
   enterPressed: [e: KeyboardEvent];
 }>();
 
-const root = ref<HTMLDivElement>();
 const textarea = ref<HTMLTextAreaElement>();
 
 onMounted(() => {
+  if (CSS.supports("field-sizing", "content")) {
+    // Preserve the outgoing result's height until its collapse finishes.
+    watch(
+      () => props.disabled && !props.message,
+      (emptyResult) => {
+        if (textarea.value) {
+          textarea.value.style.height = emptyResult
+            ? `${textarea.value.offsetHeight}px`
+            : "";
+        }
+      },
+    );
+    return;
+  }
+
+  // Older browsers need a fresh measurement after Vue updates the field.
+  watch(
+    [() => props.message, () => props.fontSize, () => props.disabled],
+    async () => {
+      updateTextAreaHeight();
+      // The first paste can start loading the font used for encrypted text.
+      if (document.fonts.status === "loading") {
+        await document.fonts.ready;
+        updateTextAreaHeight();
+      }
+    },
+    { flush: "post" },
+  );
   addEventListener("resize", updateTextAreaHeight);
 });
-
-watch(() => props.message, updateTextAreaHeight);
 
 onBeforeUnmount(() => {
   removeEventListener("resize", updateTextAreaHeight);
@@ -37,25 +62,23 @@ onBeforeUnmount(() => {
 
 function onInput(e: Event) {
   const target = e.target as HTMLTextAreaElement;
-  const newMessage = target.value;
-
-  emit("update:message", newMessage);
-
-  updateTextAreaHeight();
+  emit("update:message", target.value);
 }
 
 function updateTextAreaHeight() {
-  if (textarea.value) {
-    textarea.value.style.height = "auto";
-    textarea.value.style.height =
-      Math.max(textarea.value.scrollHeight, 100) + "px";
+  if (!textarea.value || (props.disabled && !props.message)) {
+    return;
   }
+
+  textarea.value.style.height = "auto";
+  textarea.value.style.height =
+    Math.max(textarea.value.scrollHeight, 100) + "px";
 }
 </script>
 
 <template>
-  <CollapseTransition :element="root" :elementVisible="!hidden">
-    <div v-show="!hidden" ref="root" class="textarea-container">
+  <CollapseTransition :hidden="hidden">
+    <div class="textarea-container">
       <textarea
         ref="textarea"
         :class="[fontSize, { monospace }]"
@@ -86,6 +109,7 @@ function updateTextAreaHeight() {
 
     width: 100%;
     min-height: 100px;
+    field-sizing: content;
 
     box-sizing: border-box;
 

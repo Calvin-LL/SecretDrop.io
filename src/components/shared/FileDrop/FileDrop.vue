@@ -20,8 +20,6 @@ const emit = defineEmits<{
   (e: "update:files", files: FileContainer[]): void;
 }>();
 
-const root = ref<HTMLDivElement>();
-
 const showLoadingOverlay = ref(false);
 const showDropOverlay = ref(false);
 
@@ -84,13 +82,8 @@ async function getFilesFromEvent(event: Event) {
 </script>
 
 <template>
-  <CollapseTransition :element="root" :elementVisible="!hidden">
-    <div
-      v-show="!hidden"
-      ref="root"
-      class="file-drop-container"
-      :class="{ disabled }"
-    >
+  <CollapseTransition :hidden="hidden">
+    <div class="file-drop-container" :class="{ disabled }">
       <div class="file-drop-clickable-and-preview-container">
         <Transition name="opacity">
           <div v-if="showLoadingOverlay" class="loading-overlay">
@@ -105,17 +98,18 @@ async function getFilesFromEvent(event: Event) {
           <input type="file" multiple @change="addFilesFromEvent" />
         </label>
 
-        <div
-          class="file-preview-container"
-          :class="{ 'show-bottom': files.length > 0 }"
-        >
-          <FilePreview
-            v-for="file in files"
-            :key="file.id"
-            :file="file"
-            @remove="removeFile"
-          />
-        </div>
+        <Transition name="collapse">
+          <div v-if="files.length" class="collapse-panel">
+            <div class="file-preview-container">
+              <FilePreview
+                v-for="file in files"
+                :key="file.id"
+                :file="file"
+                @remove="removeFile"
+              />
+            </div>
+          </div>
+        </Transition>
       </div>
     </div>
   </CollapseTransition>
@@ -216,15 +210,13 @@ async function getFilesFromEvent(event: Event) {
       }
     }
 
-    & > .file-preview-container {
+    .file-preview-container {
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       align-items: stretch;
 
-      &.show-bottom {
-        padding-bottom: 8px;
-      }
+      padding-bottom: 8px;
     }
   }
 }

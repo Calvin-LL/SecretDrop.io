@@ -1,31 +1,23 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 
 defineProps<{
   hidden?: boolean;
 }>();
-
-const root = ref<HTMLDivElement>();
 </script>
 
 <template>
-  <CollapseTransition :element="root" :elementVisible="!hidden">
-    <div v-show="!hidden" ref="root" class="or-p">or</div>
+  <CollapseTransition :hidden="hidden">
+    <div class="or-p">or</div>
   </CollapseTransition>
 </template>
 
 <style lang="scss" scoped>
 .or-p {
+  display: grid;
+  place-content: center;
   color: var(--color-ink-muted);
-
-  text-align: center;
   font-size: 1rem;
-  line-height: 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  max-height: 3rem;
-
-  overflow: hidden;
+  line-height: 3rem;
 }
 </style>

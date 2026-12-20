@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
 import CardHeader from "@/components/shared/CardHeader.vue";
 import CollapseTransition from "@/components/shared/CollapseTransition.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import DownloadCopyBottonBar from "./DownloadCopyBottonBar/DownloadCopyBottonBar.vue";
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     title: string;
     text: string;
@@ -24,14 +23,11 @@ const emit = defineEmits<{
   copyClick: [e: MouseEvent];
   enterPressed: [e: KeyboardEvent];
 }>();
-
-const root = ref<HTMLDivElement>();
-const hidden = computed(() => props.text.length === 0);
 </script>
 
 <template>
-  <CollapseTransition :element="root" :elementVisible="!hidden">
-    <div v-show="!hidden" ref="root" class="result-container">
+  <CollapseTransition :hidden="!text">
+    <div class="result-container">
       <CardHeader :title="title">
         <slot name="subtitle"></slot>
       </CardHeader>
