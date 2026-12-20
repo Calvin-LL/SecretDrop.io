@@ -1,23 +1,25 @@
 <script setup lang="ts">
-import AnimatedSafe from "@/components/shared/AnimatedSafe.vue";
 import StaticButtonBar from "./StaticButtonBar.vue";
 
 defineProps<{
   loading?: boolean;
   loadingText?: string;
 }>();
+
+function disableLeavingBar(bar: Element) {
+  bar.setAttribute("inert", "");
+}
 </script>
 
 <template>
   <div class="bottom-bar-container">
-    <Transition name="opacity">
+    <Transition name="opacity" @before-leave="disableLeavingBar">
       <div v-if="loading" class="loading-bar">
         <div class="loading-icon" aria-hidden="true">
-          <slot name="loading-icon">
-            <AnimatedSafe class="animated-safe" />
-          </slot>
+          <slot name="loading-icon" />
         </div>
-        <div class="label">{{ loadingText }}</div>
+        <div class="label" role="status">{{ loadingText }}</div>
+        <slot name="loading-action" />
       </div>
       <StaticButtonBar v-else>
         <slot />
@@ -45,20 +47,19 @@ defineProps<{
     & > .loading-icon {
       flex: none;
       margin-right: 8px;
-
-      .animated-safe {
-        display: block;
-        width: 50px;
-        margin-left: 8px;
-      }
     }
 
     & > .label {
+      flex: 1;
       color: var(--color-ink-muted);
       text-wrap: balance;
 
       font-size: 1.1rem;
       font-weight: 400;
+
+      @media (max-width: 360px) {
+        font-size: 1rem;
+      }
     }
   }
 }

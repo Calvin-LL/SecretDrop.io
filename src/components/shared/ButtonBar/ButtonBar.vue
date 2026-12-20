@@ -17,6 +17,9 @@ defineProps<{
     <template #loading-icon>
       <slot name="loading-icon" />
     </template>
+    <template #loading-action>
+      <slot name="loading-action" />
+    </template>
     <slot />
   </LoadingButtonBar>
 </template>

@@ -48,7 +48,9 @@ test("encrypt then decrypt text", async ({ page, context }) => {
     await textarea.fill(message);
 
     await Promise.all([
-      encryptPage.waitForSelector(".loading-bar", { timeout: 5 * 1000 }),
+      encryptPage.waitForSelector(".loading-bar .vault.encrypt", {
+        timeout: 5 * 1000,
+      }),
       encryptPage.locator("button").filter({ hasText: "encrypt" }).click(),
     ]);
   }, 3);
@@ -77,7 +79,9 @@ test("encrypt then decrypt text", async ({ page, context }) => {
     await textarea.fill(encryptedMessage);
 
     await Promise.all([
-      decryptPage.waitForSelector(".loading-bar", { timeout: 5 * 1000 }),
+      decryptPage.waitForSelector(".loading-bar .vault.decrypt", {
+        timeout: 5 * 1000,
+      }),
       decryptPage.locator("button").filter({ hasText: "decrypt" }).click(),
     ]);
   }, 3);
@@ -92,6 +96,34 @@ test("encrypt then decrypt text", async ({ page, context }) => {
 
   expect(await downloadAndGetContent(decryptPage)).toBe(decryptedMessage);
   expect(decryptedMessage).toBe(message);
+});
+
+test("reduced motion keeps the safe still and allows clearing the message", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await astroGoto(page, `/encrypt#key=${vectors.v3.encryptionKey}`);
+  const card = page.locator("#encrypt-card");
+  const message = card.getByPlaceholder("Enter your message here");
+  await message.fill(vectors.message);
+  await card.getByRole("button", { name: /^encrypt$/i }).click();
+
+  await expect(card.getByRole("status")).toHaveText(
+    "Encrypting on this device",
+  );
+  const safe = card.locator(".vault");
+  await expect(safe).toBeVisible();
+  expect(
+    await safe.evaluate((icon) => icon.getAnimations({ subtree: true }).length),
+  ).toBe(0);
+  await card
+    .locator(".loading-bar")
+    .getByRole("button", { name: /^clear$/i })
+    .click();
+  await expect(safe).toHaveCount(0);
+  await expect(message).toHaveValue("");
+  await expect(message).toBeEditable();
+  await expect(card.locator(".result-container")).toBeHidden();
 });
 
 test("new links are not older links", async ({ page, context }) => {
@@ -225,6 +257,7 @@ test("encrypt then decrypt files", async ({ page, context }) => {
 
       return await Promise.all([
         waitForDownloads(encryptPage, 2),
+        encryptPage.waitForSelector(".loading-bar .vault.encrypt"),
         encryptPage.locator("button").filter({ hasText: "encrypt" }).click(),
       ]);
     },
@@ -259,6 +292,7 @@ test("encrypt then decrypt files", async ({ page, context }) => {
 
       return await Promise.all([
         waitForDownloads(decryptPage, 2),
+        decryptPage.waitForSelector(".loading-bar .vault.decrypt"),
         decryptPage.locator("button").filter({ hasText: "decrypt" }).click(),
       ]);
     },
@@ -335,18 +369,10 @@ async function readStreamToBuffer(
   return Buffer.concat(chunks);
 }
 
-/**
- * returns a promise that resolves when the page and all astro components have loaded
- */
 async function astroGoto(page: Page, path: string) {
-  console.log("opening", path);
-
-  await Promise.all([
-    page.waitForFunction(
-      () => document.querySelectorAll("astro-island[ssr]").length === 0,
-    ),
-    page.goto(path),
-  ]);
+  await page.goto(path);
+  // Wait on the destination card. The previous page can already be hydrated.
+  await expect(page.locator(".card astro-island[ssr]")).toHaveCount(0);
 }
 
 async function retry<T>(

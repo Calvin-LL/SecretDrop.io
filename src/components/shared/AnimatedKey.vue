@@ -1,28 +1,35 @@
 <script setup lang="ts">
-import MetalGradients from "@/components/shared/MetalGradients.vue";
+import { useId } from "vue";
+import MetalGradients from "./MetalGradients.vue";
 
 defineProps<{
-  running: boolean;
+  assemble?: boolean;
+  running?: boolean;
 }>();
+
+const id = "key-" + useId();
+
+function paint(gradient: string) {
+  return `url(#${id}-${gradient})`;
+}
 </script>
 
 <template>
   <svg
     viewBox="0 0 88 76"
     width="56"
-    class="assembly"
-    :class="{ running }"
+    :class="{ assembly: assemble, running }"
     stroke-linejoin="round"
     stroke-linecap="round"
   >
     <defs>
-      <MetalGradients prefix="key" finish="gold" />
+      <MetalGradients :prefix="id" finish="gold" />
       <!-- Both halves of the ring share one continuous reflection. -->
       <linearGradient
         v-for="metal in ['gold', 'rim']"
         :key="metal"
-        :id="'key-ring-' + metal"
-        :href="'#key-' + metal"
+        :id="id + '-ring-' + metal"
+        :href="'#' + id + '-' + metal"
         gradientUnits="userSpaceOnUse"
         x1="24"
         x2="24"
@@ -34,8 +41,8 @@ defineProps<{
 
     <g
       class="key"
-      fill="url(#key-gold)"
-      stroke="url(#key-rim)"
+      :fill="paint('gold')"
+      :stroke="paint('rim')"
       stroke-width="4"
     >
       <!-- Slide the shaft into the ring and insert each tooth from below. -->
@@ -54,7 +61,7 @@ defineProps<{
         style="--from: translateX(18px) scaleX(0); --delay: 370ms"
         d="M36 45V31H77Q81 31 81 35V45Z"
       />
-      <g fill="url(#key-ring-gold)" stroke="url(#key-ring-rim)">
+      <g :fill="paint('ring-gold')" :stroke="paint('ring-rim')">
         <path
           class="part loose"
           style="--from: translate(-4px, -12px); --delay: 80ms"
@@ -85,7 +92,7 @@ defineProps<{
   margin-inline: 8px;
 }
 
-.key {
+.assembly .key {
   transform-origin: 44px 38px;
   transform: rotate(-38deg);
 }
@@ -100,7 +107,7 @@ defineProps<{
     animation-play-state: paused;
   }
 
-  .part {
+  .assembly .part {
     transform-box: fill-box;
     transform-origin: center;
     animation: assemble 400ms cubic-bezier(0.3, 0, 0.2, 1.4) var(--delay, 0ms)
@@ -111,7 +118,7 @@ defineProps<{
     --initial-opacity: 1;
   }
 
-  .key {
+  .assembly .key {
     animation: turn 500ms cubic-bezier(0.3, 1.4, 0.5, 1) 1250ms both;
   }
 }

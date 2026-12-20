@@ -23,48 +23,6 @@ function paint(gradient: string) {
     <defs>
       <MetalGradients :prefix="id" />
 
-      <!-- Counter-rotate the reflections while the safe spins. -->
-      <template v-if="!assemble">
-        <linearGradient :id="id + '-frame'" :href="'#' + id + '-rim'">
-          <animateTransform
-            attributeName="gradientTransform"
-            attributeType="XML"
-            type="rotate"
-            dur="3s"
-            values="0 0.5 0.5;360 0.5 0.5;0 0.5 0.5"
-            calcMode="spline"
-            keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-            keyTimes="0;0.5;1"
-            repeatCount="indefinite"
-          />
-        </linearGradient>
-        <linearGradient :id="id + '-door'" :href="'#' + id + '-silver'">
-          <animateTransform
-            attributeName="gradientTransform"
-            attributeType="XML"
-            type="rotate"
-            dur="3s"
-            values="0 0.5 0.5;360 0.5 0.5;0 0.5 0.5"
-            calcMode="spline"
-            keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-            keyTimes="0;0.5;1"
-            repeatCount="indefinite"
-          />
-        </linearGradient>
-        <linearGradient :id="id + '-marks'" :href="'#' + id + '-silver'">
-          <animateTransform
-            attributeName="gradientTransform"
-            attributeType="XML"
-            type="rotate"
-            dur="1.5s"
-            values="360 0.5 0.5;0 0.5 0.5;360 0.5 0.5"
-            calcMode="spline"
-            keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-            keyTimes="0;0.5;1"
-            repeatCount="indefinite"
-          />
-        </linearGradient>
-      </template>
       <rect
         :id="id + '-body'"
         x="273"
@@ -76,27 +34,16 @@ function paint(gradient: string) {
       />
     </defs>
 
-    <g v-if="assemble" class="safe" :stroke="paint('rim')" fill="none">
-      <use v-for="n in 4" :key="n" class="corner" :href="'#' + id + '-body'" />
+    <g class="safe" :stroke="paint('rim')" fill="none">
+      <template v-if="assemble">
+        <use
+          v-for="n in 4"
+          :key="n"
+          class="corner"
+          :href="'#' + id + '-body'"
+        />
+      </template>
       <use class="panel" :href="'#' + id + '-body'" :fill="paint('silver')" />
-    </g>
-    <g v-else>
-      <animateTransform
-        attributeName="transform"
-        attributeType="XML"
-        type="rotate"
-        dur="3s"
-        values="360 476 1042;0 476 1042;360 476 1042"
-        calcMode="spline"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-        keyTimes="0;0.5;1"
-        repeatCount="indefinite"
-      />
-      <use
-        :href="'#' + id + '-body'"
-        :fill="paint('door')"
-        :stroke="paint('frame')"
-      />
     </g>
     <g class="dial" style="filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25))">
       <circle
@@ -107,19 +54,7 @@ function paint(gradient: string) {
         :stroke="paint('rim')"
         stroke-width="38"
       />
-      <g class="marks" :fill="paint(assemble ? 'silver' : 'marks')">
-        <animateTransform
-          v-if="!assemble"
-          attributeName="transform"
-          attributeType="XML"
-          type="rotate"
-          dur="1.5s"
-          values="0 476 1042;360 476 1042;0 476 1042"
-          calcMode="spline"
-          keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-          keyTimes="0;0.5;1"
-          repeatCount="indefinite"
-        />
+      <g class="marks" :fill="paint('silver')">
         <path
           d="M363 1031c-6.075 0-11 4.92-11 11s4.925 11 11 11h9c3.314 0 6-2.69 6-6v-10c0-3.31-2.686-6-6-6h-9Z"
         />
@@ -169,7 +104,7 @@ function paint(gradient: string) {
     --snap: cubic-bezier(0.3, 0, 0.2, 1.4);
   }
 
-  /* Each corner is a quarter of the same outline used by the spinning safe. */
+  /* Each corner is a quarter of the same outline used by the safe door. */
   .corner {
     display: inline;
     animation:
@@ -201,14 +136,14 @@ function paint(gradient: string) {
     --delay: 360ms;
   }
 
-  .panel,
+  .assembly .panel,
   .assembly .dial,
   .assembly .marks,
   .assembly .marks path {
     transform-origin: 476px 1042px;
   }
 
-  .panel {
+  .assembly .panel {
     animation: fit 400ms var(--snap) 550ms backwards;
   }
 

@@ -9,7 +9,6 @@ withDefaults(
     title: string;
     text: string;
     loading: boolean;
-    loadingText: string;
     fontSize?: "big" | "small";
     monospace?: boolean;
   }>(),
@@ -40,12 +39,12 @@ const emit = defineEmits<{
         disabled
       />
 
-      <DownloadCopyBottonBar
-        :loading-text="loadingText"
-        :loading="loading"
-        @download-click="emit('downloadClick', $event)"
-        @copy-click="emit('copyClick', $event)"
-      />
+      <CollapseTransition :hidden="loading">
+        <DownloadCopyBottonBar
+          @download-click="emit('downloadClick', $event)"
+          @copy-click="emit('copyClick', $event)"
+        />
+      </CollapseTransition>
     </div>
   </CollapseTransition>
 </template>

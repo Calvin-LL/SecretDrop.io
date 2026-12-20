@@ -199,7 +199,8 @@ function onClearClick() {
     />
 
     <CryptButtonBar
-      :loading="loadingResult && type === 'file'"
+      :loading="loadingResult"
+      :can-clear="type === 'text'"
       loading-text="Encrypting on this device"
       type="encrypt"
       @crypt-click="onEncryptClick"
@@ -209,7 +210,6 @@ function onClearClick() {
     <TextResultArea
       title="Encrypted Message"
       :text="encryptedMessage"
-      loading-text="Encrypting on this device"
       :loading="loadingResult"
       @download-click="onDownloadClick"
       @copy-click="onCopyClick"

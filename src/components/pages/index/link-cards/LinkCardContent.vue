@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { showSnackbar } from "@/components/layout/Snackbar/snackbar-manager";
+import AnimatedKey from "@/components/shared/AnimatedKey.vue";
 import AnimatedSafe from "@/components/shared/AnimatedSafe.vue";
 import CardButtomBar from "@/components/shared/DownloadCopyBottonBar/DownloadCopyBottonBar.vue";
 import { downloadAsTxt } from "@/helpers";
 import { animateAddTextInElement } from "@/TextAnimator";
-import AssemblingKey from "./AssemblingKey.vue";
 
 const props = defineProps<{
   keyString: string;
@@ -88,7 +88,7 @@ async function onCopyClick() {
         assemble
         :running="!!fullUrl"
       />
-      <AssemblingKey v-else :running="!!fullUrl" />
+      <AnimatedKey v-else assemble :running="!!fullUrl" />
     </template>
   </CardButtomBar>
 </template>
