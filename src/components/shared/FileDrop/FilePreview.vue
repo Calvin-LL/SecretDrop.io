@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import availabelIcons from "file-icon-vectors/dist/icons/vivid/catalog.json";
-import getFileSizeString from "filesize.js";
+import fileSize from "filesize.js";
 import mime from "mime";
 import { computed } from "vue";
 import { type FileContainer } from "@/types";
 import Button from "../Button.vue";
+
+// Vite's dev server exposes the CommonJS wrapper around the default export.
+const getFileSizeString =
+  "default" in fileSize ? (fileSize.default as typeof fileSize) : fileSize;
 
 const props = defineProps<{
   file: FileContainer;
