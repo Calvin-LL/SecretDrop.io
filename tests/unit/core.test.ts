@@ -23,7 +23,7 @@ function base64ToArrayBuffer(base64: string): ArrayBuffer {
 it("should generate key pairs of the latest version", () => {
   const { encryptionKey, decryptionKey } = generateKeyPair();
 
-  expect(LATEST_VERSION).toBe(2);
+  expect(LATEST_VERSION).toBe(3);
   expect(encryptionKey.version).toBe(LATEST_VERSION);
   expect(decryptionKey.version).toBe(LATEST_VERSION);
 });
@@ -31,6 +31,7 @@ it("should generate key pairs of the latest version", () => {
 it.each([
   { version: 1, keys: vectors.v1 },
   { version: 2, keys: vectors.v2 },
+  { version: 3, keys: vectors.v3 },
 ])("should parse v$version keys", async ({ version, keys }) => {
   const encryptionKey = await parseEncryptionKey(keys.encryptionKey);
   const decryptionKey = await parseDecryptionKey(keys.decryptionKey);
@@ -44,6 +45,7 @@ it.each([
 it.each([
   { version: 1, keys: vectors.v1 },
   { version: 2, keys: vectors.v2 },
+  { version: 3, keys: vectors.v3 },
 ])(
   "should encrypt then decrypt with parsed v$version keys",
   async ({ version, keys }) => {
@@ -74,9 +76,9 @@ it.each([
     expect(encryptedText.content.startsWith(`${version}.`)).toBe(true);
     expect(predicted).toBe(encryptedText.content.length);
     expect(payloadLength).toBe(
-      version === 1
-        ? LZUTF8.compress(message).byteLength
-        : Buffer.byteLength(message),
+      version === 2
+        ? Buffer.byteLength(message)
+        : LZUTF8.compress(message).byteLength,
     );
     expect(decryptedText.content).toBe(message);
     expect(encryptedFile.name).toBe("encrypted-hello.txt");
@@ -104,13 +106,20 @@ it("should still decrypt the frozen v1 message and file", async () => {
 }, 60000);
 
 it.each([
-  { keyVersion: 1, key: vectors.v1.decryptionKey, data: vectors.v2 },
-  { keyVersion: 2, key: vectors.v2.decryptionKey, data: vectors.v1 },
+  { keyVersion: 1, dataVersion: 2 },
+  { keyVersion: 1, dataVersion: 3 },
+  { keyVersion: 2, dataVersion: 1 },
+  { keyVersion: 2, dataVersion: 3 },
+  { keyVersion: 3, dataVersion: 1 },
+  { keyVersion: 3, dataVersion: 2 },
 ])(
-  "should say when a v$keyVersion key is given something from another version",
-  async ({ keyVersion, key, data }) => {
-    const decryptionKey = await parseDecryptionKey(key);
-    const dataVersion = keyVersion === 1 ? 2 : 1;
+  "should say when a v$keyVersion key is given v$dataVersion data",
+  async ({ keyVersion, dataVersion }) => {
+    const examples = [vectors.v1, vectors.v2, vectors.v3];
+    const decryptionKey = await parseDecryptionKey(
+      examples[keyVersion - 1].decryptionKey,
+    );
+    const data = examples[dataVersion - 1];
 
     const textError = await decryptionKey
       .decryptText(data.encryptedText)
@@ -136,8 +145,8 @@ it("should reject text without a version", async () => {
 });
 
 it("should reject keys of an unknown version", async () => {
-  // "Aw" decodes to a first byte of 3
-  const unknownVersionKey = "Aw" + vectors.v2.decryptionKey.substring(2);
+  // "BA" decodes to a first byte of 4
+  const unknownVersionKey = "BA" + vectors.v2.decryptionKey.substring(2);
 
   await expect(parseEncryptionKey(unknownVersionKey)).rejects.toThrow(
     "Unknown version code in key",

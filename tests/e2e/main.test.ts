@@ -61,6 +61,7 @@ test("encrypt then decrypt text", async ({ page, context }) => {
     .locator("textarea[readonly]")
     .inputValue();
 
+  expect(encryptedMessage.startsWith("3.")).toBe(true);
   expect(await downloadAndGetContent(encryptPage)).toBe(encryptedMessage);
 
   const decryptLink = await page
@@ -105,11 +106,27 @@ test("new links are not older links", async ({ page, context }) => {
     const linkPage = await context.newPage();
     await astroGoto(linkPage, link!);
 
-    // the key in a new link starts with the version byte 2
-    expect(link).toContain("#key=A");
+    // Inspect the version byte, since v1, v2 and v3 keys all start with A.
+    const key = new URL(link!).hash.slice("#key=".length);
+    expect(Buffer.from(key.slice(0, 2), "base64url")[0]).toBe(3);
     await expect(linkPage.locator("textarea:not([readonly])")).toBeVisible();
     await expect(linkPage.locator(".legacy-key-warning")).toHaveCount(0);
   }
+});
+
+test("v2 links still read uncompressed messages without the v1 warning", async ({
+  page,
+}) => {
+  await astroGoto(page, `/encrypt#key=${vectors.v2.encryptionKey}`);
+  await expect(page.locator("textarea:not([readonly])")).toBeVisible();
+  await expect(page.locator(".legacy-key-warning")).toHaveCount(0);
+  await astroGoto(page, `/decrypt#key=${vectors.v2.decryptionKey}`);
+  await page.locator("textarea:not([readonly])").fill(vectors.v2.encryptedText);
+  await page.locator("button").filter({ hasText: "decrypt" }).click();
+  await expect(page.locator(".result-container textarea")).toHaveValue(
+    vectors.message,
+  );
+  await expect(page.locator(".legacy-key-warning")).toHaveCount(0);
 });
 
 test.describe("older v1 links", () => {

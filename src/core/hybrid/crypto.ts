@@ -1,7 +1,7 @@
 import { ml_kem768_x25519 as xwing } from "@noble/post-quantum/hybrid.js";
+import type { HybridVersion } from "./constants";
 
-// v2 is a hybrid post-quantum scheme. A message stays secret unless both
-// ML-KEM-768 and X25519 are broken.
+// v2 and v3 share the same hybrid post-quantum scheme.
 //
 // 1. X-Wing (ML-KEM-768 + X25519, draft-connolly-cfrg-xwing-kem) encapsulates a
 //    fresh 32 byte shared secret to the recipient's public key.
@@ -20,10 +20,6 @@ const TAG_LENGTH = 16;
 /** How many bytes sealing adds to the data. */
 export const SEAL_OVERHEAD = KEM_CIPHERTEXT_LENGTH + NONCE_LENGTH + TAG_LENGTH;
 
-// Ties the derived key to this format, so the same shared secret could never
-// yield the key of another protocol or a later version.
-const KEY_INFO = new TextEncoder().encode("SecretDrop.io v2 AES-256-GCM");
-
 export interface RawKeyPair {
   publicKey: Uint8Array<ArrayBuffer>;
   seed: Uint8Array<ArrayBuffer>;
@@ -39,6 +35,7 @@ export function generateRawKeyPair(): RawKeyPair {
 }
 
 async function deriveAesKey(
+  version: HybridVersion,
   sharedSecret: Uint8Array,
   usage: "encrypt" | "decrypt",
 ): Promise<CryptoKey> {
@@ -50,9 +47,13 @@ async function deriveAesKey(
     ["deriveKey"],
   );
 
+  // Bind the key to the format. The label for existing v2 data must stay identical.
+  const info = new TextEncoder().encode(
+    `SecretDrop.io v${version} AES-256-GCM`,
+  );
   return crypto.subtle.deriveKey(
     // The shared secret is already uniformly random, so no salt is needed.
-    { name: "HKDF", hash: "SHA-512", salt: new Uint8Array(0), info: KEY_INFO },
+    { name: "HKDF", hash: "SHA-512", salt: new Uint8Array(0), info },
     keyMaterial,
     { name: "AES-GCM", length: 256 },
     false,
@@ -61,12 +62,13 @@ async function deriveAesKey(
 }
 
 export async function seal(
+  version: HybridVersion,
   publicKey: Uint8Array,
   data: BufferSource,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const { cipherText: kemCiphertext, sharedSecret } =
     xwing.encapsulate(publicKey);
-  const aesKey = await deriveAesKey(sharedSecret, "encrypt");
+  const aesKey = await deriveAesKey(version, sharedSecret, "encrypt");
   const nonce = crypto.getRandomValues(new Uint8Array(NONCE_LENGTH));
   const encrypted = new Uint8Array(
     await crypto.subtle.encrypt(
@@ -87,6 +89,7 @@ export async function seal(
 }
 
 export async function open(
+  version: HybridVersion,
   seed: Uint8Array,
   sealed: Uint8Array<ArrayBuffer>,
 ): Promise<ArrayBuffer> {
@@ -104,7 +107,7 @@ export async function open(
   // A KEM ciphertext made for another key does not fail here. It yields an
   // unrelated shared secret, and the AES-GCM tag check below rejects it.
   const sharedSecret = xwing.decapsulate(kemCiphertext, seed);
-  const aesKey = await deriveAesKey(sharedSecret, "decrypt");
+  const aesKey = await deriveAesKey(version, sharedSecret, "decrypt");
 
   return crypto.subtle.decrypt(
     { name: "AES-GCM", iv: nonce, tagLength: TAG_LENGTH * 8 },

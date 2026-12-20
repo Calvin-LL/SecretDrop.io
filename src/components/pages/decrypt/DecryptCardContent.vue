@@ -10,8 +10,8 @@ import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import OrText from "@/components/shared/OrText.vue";
 import TextResultArea from "@/components/shared/TextResultArea.vue";
 import {
-  LATEST_VERSION,
   parseDecryptionKey,
+  V1_VERSION_CODE,
   VersionMismatchError,
   type DecryptionKey,
 } from "@/core";
@@ -44,7 +44,7 @@ let decryptedText: DownloadableText;
 onMounted(async () => {
   try {
     decryptionKey = parseDecryptionKeyInCard(getKeyFromUrlInCard());
-    isLegacyKey.value = (await decryptionKey).version < LATEST_VERSION;
+    isLegacyKey.value = (await decryptionKey).version === V1_VERSION_CODE;
 
     checkSubtleCryptoInCard();
   } catch (err) {

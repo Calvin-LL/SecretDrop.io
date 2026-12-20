@@ -261,8 +261,9 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
       >
         HKDF
       </a>{" "}
-      with SHA-512 to derive a 256 bit AES key. The message (as UTF-8) or file
-      is then encrypted with{" "}
+      with SHA-512 to derive a 256 bit AES key. Version 3 compresses UTF-8
+      messages with LZUTF8 before encryption. Files are left uncompressed. Both
+      are encrypted with{" "}
       <a
         href="https://en.wikipedia.org/wiki/Galois/Counter_Mode"
         target="_blank"
@@ -335,7 +336,7 @@ import ScrollToTopButton from "./ScrollToTopButton.vue";
             +---------+--------------+
             | version | version code |
             +---------+--------------+
-            | 2       | 2            |
+            | 3       | 3            |
             +---------+--------------+
           </code>
         </pre>

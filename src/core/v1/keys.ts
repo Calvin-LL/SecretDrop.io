@@ -15,9 +15,8 @@ import { PlainText } from "./PlainText";
 import { PrivateKey } from "./PrivateKey";
 import { PublicKey } from "./PublicKey";
 
-// v1 is the original format: Curve25519 ECDH, PBKDF2 and AES-256-GCM. It
-// relies on elliptic curves alone, so new key pairs use v2. It stays so
-// existing links and everything encrypted with them keep working.
+// Keep the original Curve25519 ECDH, PBKDF2 and AES-256-GCM format for v1
+// links and everything encrypted with them.
 
 export class V1EncryptionKey implements EncryptionKey {
   readonly version = V1_VERSION_CODE;

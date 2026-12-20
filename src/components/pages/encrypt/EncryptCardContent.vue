@@ -9,7 +9,11 @@ import LegacyKeyWarning from "@/components/shared/LegacyKeyWarning.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import OrText from "@/components/shared/OrText.vue";
 import TextResultArea from "@/components/shared/TextResultArea.vue";
-import { LATEST_VERSION, parseEncryptionKey, type EncryptionKey } from "@/core";
+import {
+  parseEncryptionKey,
+  V1_VERSION_CODE,
+  type EncryptionKey,
+} from "@/core";
 import type { DownloadableText } from "@/core/DownloadableText";
 import { checkSubtleCryptoInCard, delay, getKeyFromUrlInCard } from "@/helpers";
 import { TextAnimator } from "@/TextAnimator";
@@ -39,7 +43,7 @@ let encryptedText: DownloadableText;
 onMounted(async () => {
   try {
     encryptionKey = parseEncryptionKeyInCard(getKeyFromUrlInCard());
-    isLegacyKey.value = (await encryptionKey).version < LATEST_VERSION;
+    isLegacyKey.value = (await encryptionKey).version === V1_VERSION_CODE;
 
     checkSubtleCryptoInCard();
   } catch (err) {
