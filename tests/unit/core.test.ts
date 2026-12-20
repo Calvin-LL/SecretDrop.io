@@ -1,4 +1,5 @@
 import { webcrypto } from "node:crypto";
+import LZUTF8 from "lzutf8";
 import { expect, it } from "vitest";
 import {
   generateKeyPair,
@@ -49,9 +50,17 @@ it.each([
     const encryptionKey = await parseEncryptionKey(keys.encryptionKey);
     const decryptionKey = await parseDecryptionKey(keys.decryptionKey);
 
-    const encryptedText = await encryptionKey.encryptText(vectors.message);
+    const message = vectors.message.repeat(20);
+    let predicted: number | undefined;
+    const encryptedText = await encryptionKey.encryptText(message, (length) => {
+      predicted = length;
+    });
+    let payloadLength: number | undefined;
     const decryptedText = await decryptionKey.decryptText(
       encryptedText.content,
+      (bytes) => {
+        payloadLength = bytes;
+      },
     );
     const encryptedFile = await encryptionKey.encryptFile(
       new TextEncoder().encode(vectors.message).buffer,
@@ -63,7 +72,13 @@ it.each([
     );
 
     expect(encryptedText.content.startsWith(`${version}.`)).toBe(true);
-    expect(decryptedText.content).toBe(vectors.message);
+    expect(predicted).toBe(encryptedText.content.length);
+    expect(payloadLength).toBe(
+      version === 1
+        ? LZUTF8.compress(message).byteLength
+        : Buffer.byteLength(message),
+    );
+    expect(decryptedText.content).toBe(message);
     expect(encryptedFile.name).toBe("encrypted-hello.txt");
     expect(decryptedFile.name).toBe("hello.txt");
     expect(Buffer.from(decryptedFile.buffer).toString()).toBe(vectors.message);

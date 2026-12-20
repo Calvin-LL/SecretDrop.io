@@ -4,26 +4,27 @@ import type { DownloadableText } from "./DownloadableText";
 /** The public key carried by an encryption link. */
 export interface EncryptionKey {
   readonly version: number;
-  encryptText(message: string): Promise<DownloadableText>;
+  /** Reports the exact encoded result length before encryption starts. */
+  encryptText(
+    message: string,
+    onLength?: (length: number) => void,
+  ): Promise<DownloadableText>;
   encryptFile(buffer: ArrayBuffer, name: string): Promise<DownloadableFile>;
-  /**
-   * Roughly how long the string from `encryptText` will be for a message of
-   * this length. Only used to size the loading animation.
-   */
-  estimateEncryptedTextLength(messageLength: number): number;
   toString(): string;
 }
 
 /** The private key carried by a decryption link. */
 export interface DecryptionKey {
   readonly version: number;
-  decryptText(encryptedMessage: string): Promise<DownloadableText>;
-  decryptFile(buffer: ArrayBuffer, name: string): Promise<DownloadableFile>;
   /**
-   * Roughly how long the string from `decryptText` will be for an encrypted
-   * message of this length. Only used to size the loading animation.
+   * Reports payload bytes for the loading animation. The final string length
+   * is only known after decryption, any decompression and UTF-8 decoding.
    */
-  estimateDecryptedTextLength(encryptedMessageLength: number): number;
+  decryptText(
+    encryptedMessage: string,
+    onPayloadLength?: (bytes: number) => void,
+  ): Promise<DownloadableText>;
+  decryptFile(buffer: ArrayBuffer, name: string): Promise<DownloadableFile>;
   toString(): string;
 }
 

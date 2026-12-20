@@ -134,11 +134,9 @@ async function decryptText() {
   const encryptedMessage = message.value.trim();
 
   loadingResult.value = true;
-  textAnimator.startAnimation(
-    key.estimateDecryptedTextLength(encryptedMessage.length),
-  );
-
-  decryptedText = await key.decryptText(encryptedMessage);
+  decryptedText = await key.decryptText(encryptedMessage, (payloadLength) => {
+    textAnimator.startAnimation(payloadLength);
+  });
 
   if (currentSessionId !== sessionId) {
     return;

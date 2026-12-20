@@ -1,4 +1,4 @@
-import { base64ToBuffer, bufferToBase64 } from "../base64";
+import { base64Length, base64ToBuffer, bufferToBase64 } from "../base64";
 import { DownloadableFile } from "../DownloadableFile";
 import { DownloadableText } from "../DownloadableText";
 import { getDecryptedFileName, getEncryptedFileName } from "../fileNames";
@@ -45,10 +45,6 @@ function parseKey(key: string, length: number): Uint8Array<ArrayBuffer> {
   return versioned.subarray(1);
 }
 
-function base64Length(byteLength: number): number {
-  return Math.ceil((byteLength * 4) / 3);
-}
-
 export class V2EncryptionKey implements EncryptionKey {
   readonly version = V2_VERSION_CODE;
   readonly #publicKey: Uint8Array<ArrayBuffer>;
@@ -61,11 +57,15 @@ export class V2EncryptionKey implements EncryptionKey {
     return new V2EncryptionKey(parseKey(key, PUBLIC_KEY_LENGTH));
   }
 
-  async encryptText(message: string): Promise<DownloadableText> {
-    const sealed = await seal(
-      this.#publicKey,
-      new TextEncoder().encode(message),
+  async encryptText(
+    message: string,
+    onLength?: (length: number) => void,
+  ): Promise<DownloadableText> {
+    const encoded = new TextEncoder().encode(message);
+    onLength?.(
+      TEXT_PREFIX.length + base64Length(SEAL_OVERHEAD + encoded.byteLength),
     );
+    const sealed = await seal(this.#publicKey, encoded);
 
     return new DownloadableText(
       TEXT_PREFIX + bufferToBase64(sealed),
@@ -85,10 +85,6 @@ export class V2EncryptionKey implements EncryptionKey {
     );
   }
 
-  estimateEncryptedTextLength(messageLength: number): number {
-    return TEXT_PREFIX.length + base64Length(SEAL_OVERHEAD + messageLength);
-  }
-
   toString(): string {
     return bufferToBase64(withVersion(this.#publicKey));
   }
@@ -106,12 +102,16 @@ export class V2DecryptionKey implements DecryptionKey {
     return new V2DecryptionKey(parseKey(key, SEED_LENGTH));
   }
 
-  async decryptText(encryptedMessage: string): Promise<DownloadableText> {
+  async decryptText(
+    encryptedMessage: string,
+    onPayloadLength?: (bytes: number) => void,
+  ): Promise<DownloadableText> {
     assertSameVersion(this.version, readTextVersion(encryptedMessage));
 
     const sealed = new Uint8Array(
       base64ToBuffer(encryptedMessage.substring(TEXT_PREFIX.length)),
     );
+    onPayloadLength?.(Math.max(0, sealed.byteLength - SEAL_OVERHEAD));
     const decrypted = await open(this.#seed, sealed);
     const message = new TextDecoder("utf-8", { fatal: true }).decode(decrypted);
 
@@ -127,14 +127,6 @@ export class V2DecryptionKey implements DecryptionKey {
     const decrypted = await open(this.#seed, new Uint8Array(buffer, 1));
 
     return new DownloadableFile(decrypted, getDecryptedFileName(name));
-  }
-
-  estimateDecryptedTextLength(encryptedMessageLength: number): number {
-    const sealedLength = Math.floor(
-      ((encryptedMessageLength - TEXT_PREFIX.length) * 3) / 4,
-    );
-
-    return Math.max(0, sealedLength - SEAL_OVERHEAD);
   }
 
   toString(): string {

@@ -92,18 +92,26 @@ it("should encrypt the same message differently every time", async () => {
   expect(first.content).not.toBe(second.content);
 });
 
-it("should predict the exact length of an encrypted ASCII message", async () => {
+it("should use UTF-8 bytes to predict encrypted length before sealing", async () => {
   const { encryptionKey, decryptionKey } = generateV2KeyPair();
 
-  for (const length of [0, 1, 2, 3, 100, 1001]) {
-    const encryptedText = await encryptionKey.encryptText("a".repeat(length));
-
-    expect(encryptionKey.estimateEncryptedTextLength(length)).toBe(
-      encryptedText.content.length,
+  for (const text of ["", "a", "ab", "abc", "a".repeat(1001), message]) {
+    let predicted: number | undefined;
+    const pending = encryptionKey.encryptText(text, (length) => {
+      predicted = length;
+    });
+    expect(predicted).toBeDefined();
+    const encryptedText = await pending;
+    expect(predicted).toBe(encryptedText.content.length);
+    let payloadLength: number | undefined;
+    const decryptedText = await decryptionKey.decryptText(
+      encryptedText.content,
+      (bytes) => {
+        payloadLength = bytes;
+      },
     );
-    expect(
-      decryptionKey.estimateDecryptedTextLength(encryptedText.content.length),
-    ).toBe(length);
+    expect(payloadLength).toBe(Buffer.byteLength(text));
+    expect(decryptedText.content).toBe(text);
   }
 });
 

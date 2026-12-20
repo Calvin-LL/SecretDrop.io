@@ -19,10 +19,6 @@ import { PublicKey } from "./PublicKey";
 // relies on elliptic curves alone, so new key pairs use v2. It stays so
 // existing links and everything encrypted with them keep working.
 
-// Encrypted messages are compressed, so their length can only be estimated.
-const ESTIMATED_BASE64_RATIO = 1.33;
-const ESTIMATED_OVERHEAD = 104;
-
 export class V1EncryptionKey implements EncryptionKey {
   readonly version = V1_VERSION_CODE;
   readonly #publicKey: PublicKey;
@@ -31,11 +27,15 @@ export class V1EncryptionKey implements EncryptionKey {
     this.#publicKey = new PublicKey(key);
   }
 
-  encryptText(message: string): Promise<DownloadableText> {
+  encryptText(
+    message: string,
+    onLength?: (length: number) => void,
+  ): Promise<DownloadableText> {
     // every message is encrypted from its own one-time key pair
     return new PlainText(message).encrypt(
       new KeyPair().privateKey,
       this.#publicKey,
+      onLength,
     );
   }
 
@@ -43,12 +43,6 @@ export class V1EncryptionKey implements EncryptionKey {
     return new PlainFile(buffer, name).encrypt(
       new KeyPair().privateKey,
       this.#publicKey,
-    );
-  }
-
-  estimateEncryptedTextLength(messageLength: number): number {
-    return (
-      Math.ceil(ESTIMATED_BASE64_RATIO * messageLength) + ESTIMATED_OVERHEAD
     );
   }
 
@@ -65,10 +59,16 @@ export class V1DecryptionKey implements DecryptionKey {
     this.#privateKey = new PrivateKey(key);
   }
 
-  async decryptText(encryptedMessage: string): Promise<DownloadableText> {
+  async decryptText(
+    encryptedMessage: string,
+    onPayloadLength?: (bytes: number) => void,
+  ): Promise<DownloadableText> {
     assertSameVersion(this.version, readTextVersion(encryptedMessage));
 
-    return new EncryptedText(encryptedMessage).decrypt(this.#privateKey);
+    return new EncryptedText(encryptedMessage).decrypt(
+      this.#privateKey,
+      onPayloadLength,
+    );
   }
 
   async decryptFile(
@@ -78,15 +78,6 @@ export class V1DecryptionKey implements DecryptionKey {
     assertSameVersion(this.version, readFileVersion(buffer));
 
     return new EncryptedFile(buffer, name).decrypt(this.#privateKey);
-  }
-
-  estimateDecryptedTextLength(encryptedMessageLength: number): number {
-    return Math.max(
-      0,
-      Math.ceil(
-        (encryptedMessageLength - ESTIMATED_OVERHEAD) / ESTIMATED_BASE64_RATIO,
-      ),
-    );
   }
 
   toString(): string {

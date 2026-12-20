@@ -120,11 +120,9 @@ async function encryptText() {
   const key = await encryptionKey;
 
   loadingResult.value = true;
-  textAnimator.startAnimation(
-    key.estimateEncryptedTextLength(message.value.length),
-  );
-
-  encryptedText = await key.encryptText(message.value);
+  encryptedText = await key.encryptText(message.value, (length) => {
+    textAnimator.startAnimation(length);
+  });
 
   if (currentSessionId !== sessionId) {
     return;

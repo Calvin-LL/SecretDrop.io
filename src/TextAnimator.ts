@@ -18,11 +18,7 @@ export class TextAnimator {
     );
   }
 
-  endAnimation(
-    encryptedText: string,
-    elementText: string,
-    onFinish?: () => void,
-  ) {
+  endAnimation(finalText: string, elementText: string, onFinish?: () => void) {
     const endTime = Date.now();
     const timeTaken = endTime - this.animationStartTime;
     const remainingTime = Math.max(1000, 3000 - timeTaken);
@@ -30,9 +26,11 @@ export class TextAnimator {
     this.animationStartTime = 0;
 
     this.stopFillElementWithRandomText();
+    // When the result arrives before the first timer tick, we already know
+    // the exact length. Only interpolate from a placeholder if one was shown.
     this.stopAnimateTextTransition = animateTextTransition(
-      elementText,
-      encryptedText,
+      elementText || getRandomStringOfLength(finalText.length),
+      finalText,
       remainingTime,
       this.setText,
       onFinish,

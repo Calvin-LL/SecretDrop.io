@@ -13,6 +13,11 @@ chars.split("").forEach((c, i) => {
   lookup[c.charCodeAt(0)] = i;
 });
 
+/** Number of characters in an unpadded encoding. */
+export function base64Length(byteLength: number): number {
+  return Math.ceil((byteLength * 4) / 3);
+}
+
 /**
  * @description Converts a base64 string to an ArrayBuffer
  * @param s base64 string
