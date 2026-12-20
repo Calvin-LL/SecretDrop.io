@@ -1,4 +1,6 @@
 ---
+import video from "@/assets/open-graph/generate-key-pair.mp4";
+import image from "@/assets/open-graph/generate-key-pair.png";
 import DecryptLinkCardContent from "@/components/pages/index/link-cards/DecryptLinkCardContent.vue";
 import EncryptLinkCardContent from "@/components/pages/index/link-cards/EncryptLinkCardContent.vue";
 import Card from "@/components/shared/Card.astro";
@@ -7,7 +9,15 @@ import Layout from "@/layouts/Layout.astro";
 export const prerender = true;
 ---
 
-<Layout title="Generate New Key Pair - SecretDrop.io">
+<Layout
+  title="Generate New Key Pair - SecretDrop.io"
+  description="Generate a public encryption link and a private decryption link on your device. Share the public link and keep the private link safe."
+  preview={{
+    image,
+    video,
+    alt: "Generate a key pair on SecretDrop.io. A parachute carries a safe.",
+  }}
+>
   <div id="generate-key-pair">
     <Card
       id="encryption-link-card"

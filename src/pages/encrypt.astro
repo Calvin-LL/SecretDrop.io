@@ -1,4 +1,6 @@
 ---
+import video from "@/assets/open-graph/encrypt.mp4";
+import image from "@/assets/open-graph/encrypt.png";
 import EncryptCardContent from "@/components/pages/encrypt/EncryptCardContent.vue";
 import Card from "@/components/shared/Card.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -6,7 +8,15 @@ import Layout from "@/layouts/Layout.astro";
 export const prerender = true;
 ---
 
-<Layout title="Encrypt - SecretDrop.io">
+<Layout
+  title="Encrypt - SecretDrop.io"
+  description="Encrypt a message or file on your device with this public link. Only the matching private link can decrypt it."
+  preview={{
+    image,
+    video,
+    alt: "Encrypt on SecretDrop.io. A green lock marks the public encryption link.",
+  }}
+>
   <div id="encrypt">
     <Card
       id="encrypt-card"

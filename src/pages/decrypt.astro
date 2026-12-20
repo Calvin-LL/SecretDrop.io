@@ -1,4 +1,6 @@
 ---
+import video from "@/assets/open-graph/decrypt.mp4";
+import image from "@/assets/open-graph/decrypt.png";
 import DecryptCardContent from "@/components/pages/decrypt/DecryptCardContent.vue";
 import Card from "@/components/shared/Card.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -6,7 +8,15 @@ import Layout from "@/layouts/Layout.astro";
 export const prerender = true;
 ---
 
-<Layout title="Decrypt - SecretDrop.io">
+<Layout
+  title="Decrypt - SecretDrop.io"
+  description="Decrypt a message or file on your device. This link contains your private key. Never share this link."
+  preview={{
+    image,
+    video,
+    alt: "Decrypt on SecretDrop.io. A red key marks the private link. Never share this link.",
+  }}
+>
   <div id="decrypt">
     <Card
       id="decrypt-card"
