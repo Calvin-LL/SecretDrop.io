@@ -43,6 +43,7 @@
       <rect x="273" y="839" width="406" height="406" rx="60" stroke="url(#c2)" stroke-width="50" />
       <g style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))">
         <circle cx="476" cy="1042" r="111" stroke="url(#c)" stroke-width="38" />
+        <path d="M456.4 1051.8a35.28 35.28 0 1 1 39.2 0l9.8 49h-58.8Z" fill="#173139" />
         <g fill="url(#d2)">
           <animateTransform
             attributeName="transform"
