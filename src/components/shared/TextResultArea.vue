@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import CardHeader from "@/components/shared/CardHeader.vue";
 import CollapseTransition from "@/components/shared/CollapseTransition.vue";
+import CryptAnimation from "@/components/shared/CryptButtonBar/CryptAnimation.vue";
 import MessageTextArea from "@/components/shared/MessageTextArea.vue";
 import DownloadCopyBottonBar from "./DownloadCopyBottonBar/DownloadCopyBottonBar.vue";
 
 withDefaults(
   defineProps<{
+    type: "encrypt" | "decrypt";
     title: string;
     text: string;
     loading: boolean;
+    loadingText: string;
     fontSize?: "big" | "small";
     monospace?: boolean;
   }>(),
@@ -39,12 +42,16 @@ const emit = defineEmits<{
         disabled
       />
 
-      <CollapseTransition :hidden="loading">
-        <DownloadCopyBottonBar
-          @download-click="emit('downloadClick', $event)"
-          @copy-click="emit('copyClick', $event)"
-        />
-      </CollapseTransition>
+      <DownloadCopyBottonBar
+        :loading-text="loadingText"
+        :loading="loading"
+        @download-click="emit('downloadClick', $event)"
+        @copy-click="emit('copyClick', $event)"
+      >
+        <template #loading-icon>
+          <CryptAnimation :type="type" />
+        </template>
+      </DownloadCopyBottonBar>
     </div>
   </CollapseTransition>
 </template>

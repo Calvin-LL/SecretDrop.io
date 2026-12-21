@@ -5,21 +5,16 @@ defineProps<{
   loading?: boolean;
   loadingText?: string;
 }>();
-
-function disableLeavingBar(bar: Element) {
-  bar.setAttribute("inert", "");
-}
 </script>
 
 <template>
   <div class="bottom-bar-container">
-    <Transition name="opacity" @before-leave="disableLeavingBar">
+    <Transition name="opacity">
       <div v-if="loading" class="loading-bar">
         <div class="loading-icon" aria-hidden="true">
           <slot name="loading-icon" />
         </div>
-        <div class="label" role="status">{{ loadingText }}</div>
-        <slot name="loading-action" />
+        <div class="label">{{ loadingText }}</div>
       </div>
       <StaticButtonBar v-else>
         <slot />
@@ -50,16 +45,11 @@ function disableLeavingBar(bar: Element) {
     }
 
     & > .label {
-      flex: 1;
       color: var(--color-ink-muted);
       text-wrap: balance;
 
       font-size: 1.1rem;
       font-weight: 400;
-
-      @media (max-width: 360px) {
-        font-size: 1rem;
-      }
     }
   }
 }

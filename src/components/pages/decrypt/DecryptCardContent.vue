@@ -204,8 +204,7 @@ function onClearClick() {
     />
 
     <CryptButtonBar
-      :loading="loadingResult"
-      :can-clear="type === 'text'"
+      :loading="loadingResult && type === 'file'"
       loading-text="Decrypting on this device"
       type="decrypt"
       @crypt-click="onDecryptClick"
@@ -213,9 +212,11 @@ function onClearClick() {
     />
 
     <TextResultArea
+      type="decrypt"
       title="Decrypted Message"
       :text="decryptedMessage"
-      :loading="loadingResult"
+      loading-text="Decrypting on this device"
+      :loading="loadingResult && type === 'text'"
       font-size="big"
       @download-click="onDownloadClick"
       @copy-click="onCopyClick"

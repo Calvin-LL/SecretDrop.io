@@ -7,7 +7,6 @@ import CryptButton from "./CryptButton.vue";
 const props = defineProps<{
   type: "encrypt" | "decrypt";
   loading?: boolean;
-  canClear?: boolean;
   loadingText?: string;
   static?: boolean;
 }>();
@@ -24,13 +23,6 @@ const clearButtonColor = props.type === "encrypt" ? "green" : "red";
   <ButtonBar :loading="loading" :loading-text="loadingText" :static="static">
     <template #loading-icon>
       <CryptAnimation :type="type" />
-    </template>
-    <template #loading-action>
-      <ClearButton
-        v-if="canClear"
-        :color="clearButtonColor"
-        @click="emit('clearClick', $event)"
-      />
     </template>
     <ClearButton
       :color="clearButtonColor"
