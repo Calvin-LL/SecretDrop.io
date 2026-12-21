@@ -16,7 +16,7 @@ import {
   type DecryptionKey,
 } from "@/core";
 import type { DownloadableText } from "@/core/DownloadableText";
-import { checkSubtleCryptoInCard, delay, getKeyFromUrlInCard } from "@/helpers";
+import { checkSubtleCryptoInCard, getKeyFromUrlInCard } from "@/helpers";
 import { TextAnimator } from "@/TextAnimator";
 import type { FileContainer } from "@/types";
 
@@ -160,12 +160,6 @@ async function decryptFile() {
 
   loadingResult.value = true;
 
-  // Start downloads immediately, even if the key is still turning.
-  const animation = matchMedia("(prefers-reduced-motion: no-preference)")
-    .matches
-    ? delay(2750)
-    : undefined;
-
   for (const file of files.value) {
     const decryptedFile = await key.decryptFile(
       await file.file.arrayBuffer(),
@@ -175,7 +169,6 @@ async function decryptFile() {
     decryptedFile.download();
   }
 
-  await animation;
   loadingResult.value = false;
 }
 

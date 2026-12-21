@@ -292,13 +292,19 @@ test("encrypt then decrypt files", async ({ page, context }) => {
 
       return await Promise.all([
         waitForDownloads(decryptPage, 2),
-        decryptPage.waitForSelector(".loading-bar .vault.decrypt"),
         decryptPage.locator("button").filter({ hasText: "decrypt" }).click(),
       ]);
     },
     3,
   );
 
+  // A small file can finish before the first animation frame.
+  await expect(decryptPage.locator(".loading-bar")).toHaveCount(0, {
+    timeout: 1500,
+  });
+  await expect(
+    decryptPage.getByRole("button", { name: /^decrypt$/i }),
+  ).toBeVisible();
   expect(await getDownloadContentString(decryptedFile1Download)).toBe(
     file1Content,
   );
