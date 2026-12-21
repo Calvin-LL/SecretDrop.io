@@ -14,9 +14,14 @@ defineProps<{
   <div class="card-header-container">
     <div class="title-container">
       <h2 class="title">{{ title }}</h2>
-      <AnimatedSafe v-if="icon === 'safe'" class="icon" aria-hidden="true" />
+      <AnimatedSafe
+        v-if="icon === 'safe'"
+        class="icon safe-icon"
+        aria-hidden="true"
+      />
       <AnimatedKey
         v-else-if="icon === 'key'"
+        outer-outline
         class="icon key-icon"
         aria-hidden="true"
       />
@@ -48,11 +53,15 @@ defineProps<{
     align-items: center;
     justify-content: flex-start;
     flex-direction: row;
+    font-size: 1.5rem;
 
     margin-bottom: 4px;
 
+    &:has(> svg.icon) {
+      align-items: last baseline;
+    }
+
     & > .title {
-      font-size: 1.5rem;
       font-weight: 500;
     }
 
@@ -70,12 +79,22 @@ defineProps<{
 
     & > svg.icon {
       flex: none;
-      width: 24px;
-      height: 24px;
+      width: 1em;
+      height: 0.71em;
+
+      @supports (height: 1cap) {
+        height: 1cap;
+      }
+    }
+
+    // Center the visible artwork on the capitals, keeping the left edge fixed.
+    // At 24px type the safe is 24px tall and the tilted key is 22px tall.
+    & > .safe-icon {
+      transform: translateX(8.65%) scale(1.814);
     }
 
     & > .key-icon {
-      transform: rotate(-38deg);
+      transform: translate(5.03%, -3.58%) scale(1.6005) rotate(-38deg);
     }
   }
 

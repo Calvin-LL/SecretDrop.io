@@ -5,6 +5,7 @@ import MetalGradients from "./MetalGradients.vue";
 defineProps<{
   assemble?: boolean;
   running?: boolean;
+  outerOutline?: boolean;
 }>();
 
 const id = "key-" + useId();
@@ -26,7 +27,7 @@ function paint(gradient: string) {
       <MetalGradients :prefix="id" finish="gold" />
       <!-- Both halves of the ring share one continuous reflection. -->
       <linearGradient
-        v-for="metal in ['gold', 'rim']"
+        v-for="metal in outerOutline ? ['gold'] : ['gold', 'rim']"
         :key="metal"
         :id="id + '-ring-' + metal"
         :href="'#' + id + '-' + metal"
@@ -39,10 +40,17 @@ function paint(gradient: string) {
       />
     </defs>
 
+    <!-- Paint the stroke behind the entire key so no seams show between parts. -->
+    <use
+      v-if="outerOutline"
+      :href="'#' + id + '-parts'"
+      :stroke="paint('rim')"
+    />
     <g
+      :id="outerOutline ? id + '-parts' : undefined"
       class="key"
       :fill="paint('gold')"
-      :stroke="paint('rim')"
+      :stroke="outerOutline ? undefined : paint('rim')"
       stroke-width="4"
     >
       <!-- Slide the shaft into the ring and insert each tooth from below. -->
@@ -61,7 +69,14 @@ function paint(gradient: string) {
         style="--from: translateX(18px) scaleX(0); --delay: 370ms"
         d="M36 45V31H77Q81 31 81 35V45Z"
       />
-      <g :fill="paint('ring-gold')" :stroke="paint('ring-rim')">
+      <path
+        v-if="outerOutline"
+        :fill="paint('ring-gold')"
+        fill-rule="evenodd"
+        d="M6 38a18 18 0 1 1 36 0a18 18 0 1 1-36 0Z
+           M16 38a8 8 0 1 1 16 0a8 8 0 1 1-16 0Z"
+      />
+      <g v-else :fill="paint('ring-gold')" :stroke="paint('ring-rim')">
         <path
           class="part loose"
           style="--from: translate(-4px, -12px); --delay: 80ms"
