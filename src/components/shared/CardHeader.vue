@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import AnimatedKey from "./AnimatedKey.vue";
+import AnimatedSafe from "./AnimatedSafe.vue";
+
 defineProps<{
   color?: "green" | "red";
   icon?: string;
@@ -11,10 +14,16 @@ defineProps<{
   <div class="card-header-container">
     <div class="title-container">
       <h2 class="title">{{ title }}</h2>
+      <AnimatedSafe v-if="icon === 'safe'" class="icon" aria-hidden="true" />
+      <AnimatedKey
+        v-else-if="icon === 'key'"
+        class="icon key-icon"
+        aria-hidden="true"
+      />
       <span
-        v-if="icon"
+        v-else-if="icon"
         class="icon"
-        :class="[`material-icons-${iconStyle}`, color]"
+        :class="[`material-icons-${iconStyle ?? 'round'}`, color]"
       >
         {{ icon }}
       </span>
@@ -57,6 +66,16 @@ defineProps<{
       &.red {
         color: var(--color-decrypt);
       }
+    }
+
+    & > svg.icon {
+      flex: none;
+      width: 24px;
+      height: 24px;
+    }
+
+    & > .key-icon {
+      transform: rotate(-38deg);
     }
   }
 

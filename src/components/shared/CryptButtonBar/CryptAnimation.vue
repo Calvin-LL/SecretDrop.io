@@ -74,11 +74,6 @@ const gold = `url(#${id}-gold)`;
       </svg>
       <svg class="front" viewBox="19 7 46 46" preserveAspectRatio="none">
         <AnimatedSafe x="12" width="60" height="60" />
-        <path
-          v-if="type === 'decrypt'"
-          d="M40 31a3.6 3.6 0 1 1 4 0l1 5h-6Z"
-          fill="#173139"
-        />
       </svg>
       <svg class="back" viewBox="0 0 46 46" preserveAspectRatio="none">
         <rect x="5" y="5" width="36" height="36" rx="4" :fill="steel" />

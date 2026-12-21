@@ -54,6 +54,10 @@ function paint(gradient: string) {
         :stroke="paint('rim')"
         stroke-width="38"
       />
+      <path
+        d="M456.4 1051.8a35.28 35.28 0 1 1 39.2 0l9.8 49h-58.8Z"
+        fill="#173139"
+      />
       <g class="marks" :fill="paint('silver')">
         <path
           d="M363 1031c-6.075 0-11 4.92-11 11s4.925 11 11 11h9c3.314 0 6-2.69 6-6v-10c0-3.31-2.686-6-6-6h-9Z"
