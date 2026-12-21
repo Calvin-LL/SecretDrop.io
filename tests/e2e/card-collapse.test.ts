@@ -34,6 +34,29 @@ test("the Decrypt input fits the first paste after its font loads", async ({
 });
 
 for (const action of ["encrypt", "decrypt"] as const) {
+  test(`${action} scrolls the text animation into view`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await page.goto(`/${action}#key=${vectors.v3[`${action}ionKey`]}`);
+    const card = page.locator(`#${action}-card`);
+    await expect(card.locator("astro-island[ssr]")).toHaveCount(0);
+    await card
+      .getByRole("textbox")
+      .fill(action === "encrypt" ? vectors.message : vectors.v3.encryptedText);
+    await expect(card.getByText("or", { exact: true })).toBeHidden();
+    await page.evaluate(() => document.fonts.ready);
+
+    const button = card.getByRole("button", {
+      name: new RegExp(`^${action}$`, "i"),
+    });
+    await button.evaluate((el) => el.scrollIntoView({ block: "end" }));
+    const before = await page.evaluate(() => window.scrollY);
+    await button.click();
+
+    const animation = card.locator(".result-container .loading-bar");
+    await expect(animation).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+  });
+
   test(`${action} resizes the card and divider together`, async ({ page }) => {
     await page.goto(`/${action}#key=${vectors.v2[`${action}ionKey`]}`);
     const card = page.locator(`#${action}-card`);
