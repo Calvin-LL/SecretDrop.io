@@ -36,13 +36,13 @@
   ],
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
-    "@astrojs/vue": "^7.1.6",
+    "@astrojs/vue": "^7.1.7",
     "@fontsource-variable/roboto": "^5.3.1",
     "@fontsource-variable/roboto-mono": "^5.3.1",
     "@fontsource-variable/roboto-slab": "^5.3.1",
-    "@noble/post-quantum": "^0.7.1",
+    "@noble/post-quantum": "^0.8.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.3",
     "elliptic": "^6.6.1",
     "file-icon-vectors": "^1.0.0",
     "file-saver": "^2.0.5",
@@ -53,22 +53,22 @@
     "mime": "^4.1.2",
     "tailwindcss": "^4.3.5",
     "uuid": "^14.0.3",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@types/elliptic": "^6.4.18",
     "@types/file-saver": "^2.0.7",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "postcss-preset-env": "^11.6.3",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1",
+    "vue-tsc": "^3.4.4",
     "wrangler": "^4.171.1"
   }
 }
