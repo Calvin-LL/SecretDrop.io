@@ -25,5 +25,5 @@ pnpm-debug.log*
 /playwright-report/
 /playwright/.cache/
 
-.wrangler/
-worker-configuration.d.ts
+# cf build output, generated types and local state
+.cloudflare/
