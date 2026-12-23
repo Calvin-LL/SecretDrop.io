@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { fromEvent } from "file-selector";
-import { v4 as uuid } from "uuid";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import AnimatedLogo from "@/components/shared/AnimatedLogo.vue";
 import CollapseTransition from "@/components/shared/CollapseTransition.vue";
@@ -44,7 +43,10 @@ function onFileEnterDocument() {
 
 async function addFilesFromEvent(event: Event) {
   const newFiles = await getFilesFromEvent(event);
-  const newFileContainers = newFiles.map((file) => ({ id: uuid(), file }));
+  const newFileContainers = newFiles.map((file) => ({
+    id: crypto.randomUUID(),
+    file,
+  }));
 
   emit("update:files", props.files.concat(newFileContainers));
 }
